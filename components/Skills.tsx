@@ -4,35 +4,10 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { logos } from "@/components/logos";
+import Tech from "@/components/Tech";
 import { me } from "@/content";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
-
-// Ideas and tools without a logo of their own get a drawn one.
-const drawn: Record<string, string> = {
-  pgvector: "M4 20 19 5M12 5h7v7M4 20h.01M8 7h.01M16 17h.01M5 12h.01",
-  "Text classification": "M3 6h8M3 12h8M3 18h8M14 6h2M14 12h2M14 18h2M20 6h.01M20 12h.01M20 18h.01",
-  "Vector search": "M15.5 15.5 21 21M10 17a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM8 9h.01M12 8h.01M10 12h.01",
-};
-const onDark = ["GSAP", "Vitest"]; // bright green logos need a dark tile
-const wordmarks = ["GSAP", "SQLAlchemy", "scikit-learn"]; // logos with letters in them need more room
-
-function Tech({ name }: { name: string }) {
-  const logo = logos[name];
-  return (
-    <li className="tech flex items-center gap-3.5">
-      <span className={`tech-tile grid size-12 shrink-0 place-items-center rounded-xl ${onDark.includes(name) ? "bg-ink" : "bg-white"}`}>
-        {logo ? (
-          <svg viewBox="0 0 24 24" className={wordmarks.includes(name) ? "size-9.5" : "size-6.5"} fill={logo[0]} aria-hidden="true"><path d={logo[1]} /></svg>
-        ) : (
-          <svg viewBox="0 0 24 24" className="size-6.5 text-red" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={drawn[name] ?? "M12 12h.01"} /></svg>
-        )}
-      </span>
-      <span className="font-sans text-base">{name}</span>
-    </li>
-  );
-}
 
 // One symbol per area, in the order of me.skills, each with the movement that explains it.
 type Art = [React.ReactNode, (tl: gsap.core.Timeline, q: (s: string) => Element[], at: string) => void];
@@ -74,7 +49,7 @@ const arts: Art[] = [
 ];
 
 export default function Skills() {
-  const root = useRef<HTMLDListElement>(null);
+  const root = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
@@ -83,7 +58,10 @@ export default function Skills() {
         if (!conditions?.motion) return;
         const axis = conditions.wide ? "left" : "top";
         const stations = gsap.utils.toArray<HTMLElement>(".station", root.current);
-        const tl = gsap.timeline({ repeat: -1, repeatDelay: 1.2, scrollTrigger: { trigger: root.current, start: "top 80%", end: "bottom 10%", toggleActions: "play pause resume pause" } });
+        const tl = gsap.timeline({ repeat: -1, repeatDelay: 1.2, scrollTrigger: { trigger: ".stations", start: "top 80%", end: "bottom 10%", toggleActions: "play pause resume pause" } });
+        // the other skills pass a wave along, now and then
+        gsap.timeline({ repeat: -1, repeatDelay: 2.5, scrollTrigger: { trigger: ".others", start: "top 85%", end: "bottom 10%", toggleActions: "play pause resume pause" } })
+          .to(".others .tech-tile", { keyframes: { y: [0, -9, 0], rotation: [0, 5, 0] }, duration: 0.55, ease: "power1.inOut", stagger: 0.09 });
         stations.forEach((s, i) => {
           const q = gsap.utils.selector(s);
           const at = `s${i}`;
@@ -101,7 +79,8 @@ export default function Skills() {
   );
 
   return (
-    <dl ref={root} className="grid gap-x-8 lg:grid-cols-5">
+    <div ref={root}>
+    <dl className="stations grid gap-x-8 lg:grid-cols-5">
       {me.skills.map(([area, list], i) => (
         <div key={area} className="station">
           {i < me.skills.length - 1 && <span className="track" aria-hidden="true"><i /></span>}
@@ -113,5 +92,8 @@ export default function Skills() {
         </div>
       ))}
     </dl>
+    <h3 className="mt-16 mb-6 text-[1.6rem] leading-tight tracking-[-0.02em] lg:mt-20">Other skills</h3>
+    <ul className="others flex flex-wrap gap-x-9 gap-y-4">{me.otherSkills.split(", ").map((t) => <Tech key={t} name={t} />)}</ul>
+    </div>
   );
 }

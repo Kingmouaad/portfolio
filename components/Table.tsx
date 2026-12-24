@@ -1,4 +1,4 @@
-export default function Table({ rows, className = "" }: { rows: string[][]; className?: string }) {
+export default function Table({ rows, className = "" }: { rows: [string, React.ReactNode][]; className?: string }) {
   return (
     <dl className={`border-b border-ink/25 ${className}`}>
       {rows.map(([k, v]) => (

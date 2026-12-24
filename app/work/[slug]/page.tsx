@@ -8,6 +8,7 @@ import Reveal from "@/components/Reveal";
 import Row from "@/components/Row";
 import Scene from "@/components/Scene";
 import Table from "@/components/Table";
+import Tech from "@/components/Tech";
 import Words from "@/components/Words";
 import { projects } from "@/content";
 
@@ -51,7 +52,7 @@ export default async function Case({ params }: Props) {
       </div>
 
       <div className="wrap pt-section pb-section">
-        <Table rows={[["Built with", p.stack], ["Year", p.year]]} />
+        <Table rows={[["Built with", <ul key="stack" className="flex flex-wrap gap-3">{p.stack.split(", ").map((t) => <Tech key={t} name={t} iconOnly />)}</ul>], ["Year", p.year]]} />
 
         {p.results && (
           <section className={row}>

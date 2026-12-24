@@ -12,7 +12,7 @@ export const me = {
     "I also build the software around the data, in TypeScript and React. That means I can take an idea from a table in a database to something a person can open and use.",
   ],
   // TODO: add your university, degree and years, e.g. ["2024 to now", "Computer science, University of ..."]
-  experience: [["Now", "University student"]],
+  experience: [["Now", "University student"]] as [string, string][],
   skills: [
     ["Data", "PostgreSQL, pgvector, SQLite, SQLAlchemy, Prisma"],
     ["Machine learning", "Python, scikit-learn, Text classification, Vector search"],
@@ -20,6 +20,7 @@ export const me = {
     ["Interface", "TypeScript, React, Next.js, Tailwind CSS, GSAP"],
     ["Desktop and testing", "Electron, Vitest, GitHub Actions"],
   ],
+  otherSkills: "C, Java, HTML, CSS, JavaScript, React Router, pandas, NumPy, Matplotlib",
   email: "kjhfu80@gmail.com",
   linkedin: "https://www.linkedin.com/in/benmalti-mouaad-885ba6322/",
   cv: "", // TODO: put the file in /public and write "/cv.pdf"

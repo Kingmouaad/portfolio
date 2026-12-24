@@ -79,6 +79,8 @@
   .track { left: var(--size); right: -2rem; top: calc(var(--size) / 2); bottom: auto; width: auto; height: 1px; }
   .track i { left: 0; top: 0; margin: -5px 0 0 -5px; }
 }
+.tech-tip { position: absolute; left: 50%; bottom: calc(100% + 0.5rem); z-index: 2; translate: -50% 0.3rem; padding: 0.2rem 0.65rem; border-radius: 0.5rem; background: var(--color-ink); color: var(--color-paper); font: 500 0.875rem/1.4 var(--font-hanken); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.2s, translate 0.2s; }
+.tech:hover .tech-tip, .tech:focus .tech-tip { opacity: 1; translate: -50% 0; }
 @media (hover: hover) {
   .tech:hover .tech-tile { transform: translateY(-4px) scale(1.08); box-shadow: 0 0.9rem 1.4rem -0.8rem rgb(26 35 41 / 0.55); }
   .tech:hover .tech-tile svg { transform: rotate(-12deg) scale(1.12); }
