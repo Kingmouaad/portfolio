@@ -2,5 +2,10 @@
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
   "name": "portfolio",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./out", "not_found_handling": "404-page" }
+  "assets": { "directory": "./out", "not_found_handling": "404-page" },
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "benmaltimouaad.com", "custom_domain": true },
+    { "pattern": "www.benmaltimouaad.com", "custom_domain": true }
+  ]
 }

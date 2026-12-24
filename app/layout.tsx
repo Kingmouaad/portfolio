@@ -7,6 +7,8 @@ const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken" })
 const newsreader = Newsreader({ subsets: ["latin"], variable: "--font-newsreader", axes: ["opsz"] });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://benmaltimouaad.com"),
+  alternates: { canonical: "./" }, // the www address shows the same pages; this names the main one
   title: { default: `${me.fullName}, ${me.role.toLowerCase()}`, template: `%s | ${me.fullName}` },
   description: me.intro,
 };
