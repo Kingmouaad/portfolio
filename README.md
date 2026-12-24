@@ -8,4 +8,5 @@ Next.js, Tailwind CSS and GSAP, exported as static files for Cloudflare.
 - `npm run deploy`: publish it to benmaltimouaad.com
 
 Text, links, colours and projects are in `content.ts`; pictures are in `public`. Search for `TODO` there for missing details.
+The logo is in `components/Owl.tsx` (top of the site), `app/icon.svg` (browser tab) and `brand` (image files).
 The animated walkthrough of each project is in `components/Scene.tsx`.
