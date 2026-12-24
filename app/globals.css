@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #1b1c1e;
+  --color-soft: #63666b;
+  --color-line: #e3e4e6;
+  --color-paper: #ffffff;
+  --font-sans: var(--font-hanken), Arial, sans-serif;
+  --spacing-gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --spacing-nav: 5rem;
+  --spacing-section: clamp(5rem, 9vw, 8.5rem);
+  --text-display: clamp(2.25rem, 4.6vw, 4rem);
+  --text-display--line-height: 1.08;
+  --text-title: clamp(1.6rem, 2.4vw, 2.1rem);
+  --text-title--line-height: 1.2;
+}
+
+@layer base {
+  html { color-scheme: light; scroll-behavior: smooth; }
+  body { @apply overflow-x-clip bg-paper font-sans text-[1.0625rem]/[1.65] text-ink antialiased; }
+  h1, h2, h3 { @apply font-medium tracking-[-0.02em] text-balance; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 4px; }
+}
+
+@utility wrap {
+  @apply mx-auto w-full max-w-[84rem] px-gutter;
+}
+@utility link {
+  @apply inline-block py-2 underline decoration-1 underline-offset-[0.3em] hover:decoration-2;
+}
+@utility button {
+  @apply inline-flex min-h-12 items-center rounded-full border border-ink px-6 font-medium transition-colors hover:bg-ink hover:text-paper;
+}
+@utility button-dark {
+  @apply bg-ink text-paper hover:bg-[#3a3c40];
+}
+
+/* Shared by the case page and the cover flight, which measures it to know where to land. */
+@utility case-cover {
+  @apply relative aspect-[4/3] w-full overflow-hidden rounded-2xl md:aspect-auto md:h-[68svh];
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
