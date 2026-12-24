@@ -1,6 +1,10 @@
 # Portfolio
 
-Next.js and GSAP. `npm run dev` to work on it, `npm run build` to check it.
+Next.js, Tailwind CSS and GSAP, exported as static files for Cloudflare.
 
-All text, links and projects are in `content.ts`; screenshots are in `public/work`.
-Search for `TODO` in `content.ts` for the details still missing.
+- `npm run dev`: work on it
+- `npm run build`: build it into `out/`
+- `npm start`: serve that build the way Cloudflare does
+
+Text, links, colours and projects are in `content.ts`; pictures are in `public`. Search for `TODO` there for missing details.
+The animated walkthrough of each project is in `components/Scene.tsx`.

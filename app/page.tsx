@@ -1,10 +1,12 @@
 import Link from "next/link";
 import Contact from "@/components/Contact";
-import Cover from "@/components/Cover";
-import CoverLink from "@/components/CoverLink";
-import Motion from "@/components/Motion";
+import Socials from "@/components/Icons";
 import Nav from "@/components/Nav";
-import Table from "@/components/Table";
+import Portrait from "@/components/Portrait";
+import Reveal from "@/components/Reveal";
+import Row from "@/components/Row";
+import Skills from "@/components/Skills";
+import Words from "@/components/Words";
 import { me, projects } from "@/content";
 
 export default function Home() {
@@ -12,43 +14,38 @@ export default function Home() {
     <>
       <Nav />
       <main id="main">
-        <section className="wrap pt-[clamp(2.5rem,6vw,5.5rem)] pb-[clamp(3.5rem,6vw,5.5rem)]">
-          <h1 className="max-w-[17em] text-display">
-            {me.fullName}. <span className="text-soft">{me.role}.</span>
-          </h1>
-          <p className="mt-7 max-w-[36rem] text-[1.2rem]/[1.6] text-soft text-pretty">{me.intro}</p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <a href="#work" className="button button-dark">See my work</a>
-            <a href={`mailto:${me.email}`} className="button">Email me</a>
-          </div>
-        </section>
-
-        <section id="work" aria-label="Work" className="wrap grid scroll-mt-6 gap-x-8 gap-y-14 md:grid-cols-2">
-          {projects.map((p, i) => (
-            <CoverLink key={p.slug} href={`/work/${p.slug}`} className={`project group min-w-0 ${i === 0 ? "md:col-span-2" : ""}`}>
-              <div
-                className={`relative overflow-hidden rounded-2xl ${i === 0 ? "aspect-[4/3] md:aspect-[2/1]" : "aspect-[4/3]"}`}
-                data-cover
-              >
-                <Cover project={p} sizes={i === 0 ? "(max-width: 1344px) 84vw, 1100px" : "(max-width: 767px) 84vw, 42vw"} preload={i === 0} />
-              </div>
-              <h2 className="mt-5 text-[1.4rem]/[1.3] decoration-1 underline-offset-4 group-hover:underline">{p.title}</h2>
-              <p className="mt-1 text-soft">{p.line}</p>
-            </CoverLink>
-          ))}
-        </section>
-
-        <section className="wrap grid gap-x-16 gap-y-10 py-section md:grid-cols-[5fr_7fr]">
+        <section className="wrap grid items-end gap-x-[clamp(2rem,5vw,5rem)] gap-y-10 pt-4 pb-section md:min-h-[calc(100svh-5.5rem)] md:grid-cols-[1fr_minmax(17rem,29vw)] md:pb-16">
           <div>
-            <h2 className="text-title">About</h2>
-            <p className="mt-5 max-w-md text-soft">{me.about[0]}</p>
-            <Link className="link mt-3 font-medium" href="/about">More about me</Link>
+            <h1 className="text-name tracking-[-0.045em]" aria-label={me.fullName}>
+              {me.fullName.split(" ").map((w) => (
+                <span key={w} aria-hidden="true" className="-mt-[0.14em] -mb-[0.18em] block overflow-hidden pt-[0.14em] pb-[0.18em]">
+                  {[...w].map((l, i) => <span key={i} data-letter className="inline-block">{l}</span>)}
+                </span>
+              ))}
+            </h1>
+            <p data-late className="mt-10 max-w-[18em] text-title text-balance">{me.role}</p>
+            <p data-late className="mt-4 max-w-[34rem] text-soft text-pretty">{me.intro}</p>
+            <div data-late className="mt-8 flex flex-wrap items-center gap-3">
+              <a href="#work" className="pill bg-ink text-paper hover:bg-red">See my work</a>
+              <Socials hover="hover:bg-ink hover:text-paper" />
+            </div>
           </div>
-          <Table rows={me.skills} />
+          <Portrait />
+        </section>
+
+        <section id="work" aria-label="Work" className="scroll-mt-6">
+          {projects.map((p) => <Row key={p.slug} project={p} />)}
+        </section>
+
+        <section className="wrap py-section">
+          <p data-read className="max-w-[19em] text-display text-balance"><Words text={me.about[0]} /></p>
+          <Link className="pill mt-10 hover:bg-ink hover:text-paper" href="/about">More about me</Link>
+          <h2 className="mt-section mb-10 text-title">What I work with</h2>
+          <Skills />
         </section>
       </main>
       <Contact />
-      <Motion />
+      <Reveal />
     </>
   );
 }

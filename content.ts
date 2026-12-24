@@ -1,6 +1,7 @@
 // Everything you will want to edit lives here. Empty strings are hidden on the site.
 export const me = {
   fullName: "Mouaad Benmalti",
+  photo: "", // TODO: put a portrait in /public and write "/me.jpg". Until then a drawn figure is shown.
   role: "Future data engineer and machine learning engineer",
   intro:
     "I am a university student who builds complete products around data: the database, the model, and the interface people use.",
@@ -31,9 +32,11 @@ export type Project = {
   line: string;
   year: string;
   stack: string;
-  cover: string; // empty: a drawn placeholder is shown
+  cover: string; // screenshot; empty: hidden
   alt: string;
-  tint: string; // quiet panel colour behind the screenshot
+  color: string; // the colour this project owns, and the text colour on top of it
+  ink: string;
+  steps: string[]; // captions of the animated walkthrough; one per step in components/Scene.tsx
   live?: string;
   liveLabel?: string;
   code: string;
@@ -51,7 +54,15 @@ export const projects: Project[] = [
     stack: "Next.js, FastAPI, scikit-learn, pgvector",
     cover: "/work/cafeteria-chat.webp",
     alt: "A Cafeteria AI chat answering questions about the menu, halal food and payment",
-    tint: "#e8e2d4",
+    color: "#f0b431",
+    ink: "#241a04",
+    steps: [
+      "A student asks a question",
+      "Rules look for an obvious match",
+      "A classifier decides what kind of question it is",
+      "Vector search finds the closest stored answer",
+      "The reply is that answer, never an invented one",
+    ],
     live: "https://ai-chatbot-inky-three.vercel.app",
     code: "https://github.com/Kingmouaad/AI-chatbot",
     sections: [
@@ -91,7 +102,14 @@ export const projects: Project[] = [
     stack: "Electron, React, TypeScript, pdf.js, SQLite",
     cover: "/work/pdf-reader.webp",
     alt: "The reader with a word popup open over a page, saved words underlined and Arabic translations in the margin",
-    tint: "#e4e7e6",
+    color: "#1d4a45",
+    ink: "#e6f0ec",
+    steps: [
+      "You meet a word you don’t know",
+      "Select it, and a popup explains it in that sentence",
+      "Save it, and it stays underlined in your book",
+      "It comes back in your daily review",
+    ],
     live: "https://github.com/Kingmouaad/pdf-helper/releases/latest",
     liveLabel: "Download for Windows",
     code: "https://github.com/Kingmouaad/pdf-helper",
@@ -134,7 +152,13 @@ export const projects: Project[] = [
     stack: "Next.js, TypeScript, Prisma, PostgreSQL, Better Auth",
     cover: "",
     alt: "",
-    tint: "#ebe7e1",
+    color: "#8a2d22",
+    ink: "#f9e8e0",
+    steps: [
+      "Create an account",
+      "Your session is stored in PostgreSQL",
+      "Next to build: the shelves",
+    ],
     code: "https://github.com/Kingmouaad/Marfa3",
     sections: [
       {
@@ -153,7 +177,14 @@ export const projects: Project[] = [
     stack: "React, TypeScript, Supabase, Tailwind CSS",
     cover: "/work/lumina.webp",
     alt: "The Lumina home page with a featured story about Algerian food",
-    tint: "#efe9e2",
+    color: "#c5d6a0",
+    ink: "#1d290f",
+    steps: [
+      "Write a story",
+      "Publish it for everyone to read",
+      "Readers like it and comment",
+      "The database only lets you change what is yours",
+    ],
     live: "https://lumina-zeta-livid.vercel.app",
     code: "https://github.com/Kingmouaad/Lumina",
     sections: [
@@ -183,7 +214,14 @@ export const projects: Project[] = [
     stack: "React, TypeScript, React Router, GSAP",
     cover: "/work/luxe.webp",
     alt: "The Luxe home page with a man standing in a clothing store and the words New collection",
-    tint: "#e3e4e7",
+    color: "#1b1d21",
+    ink: "#efebe4",
+    steps: [
+      "Browse the shop",
+      "Filter by category",
+      "Open a product and pick a colour",
+      "The bag keeps the total right",
+    ],
     live: "https://luxe-nu-mocha.vercel.app",
     code: "https://github.com/Kingmouaad/SHOPPING-CART",
     sections: [

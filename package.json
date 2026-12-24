@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start"
+    "build": "next build && node postbuild.mjs",
+    "start": "wrangler dev"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
