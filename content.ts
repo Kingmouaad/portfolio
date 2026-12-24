@@ -15,7 +15,7 @@ export const me = {
   experience: [["Now", "University student"]],
   skills: [
     ["Data", "PostgreSQL, pgvector, SQLite, SQLAlchemy, Prisma"],
-    ["Machine learning", "Python, scikit-learn, text classification, vector search"],
+    ["Machine learning", "Python, scikit-learn, Text classification, Vector search"],
     ["Backend", "FastAPI, Node.js, Supabase"],
     ["Interface", "TypeScript, React, Next.js, Tailwind CSS, GSAP"],
     ["Desktop and testing", "Electron, Vitest, GitHub Actions"],

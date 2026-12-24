@@ -66,17 +66,25 @@
 .card { border-radius: 0.8em; background: #fff; color: #1a2329; box-shadow: 0 1.4em 2.6em -1.6em rgb(0 0 0 / 0.5); }
 .bar { height: 0.5em; border-radius: 1em; background: currentColor; opacity: 0.16; }
 
-/* Skills: points travelling from the data to the interface. */
-.flow { position: absolute; background: rgb(26 35 41 / 0.35); inset: 0 auto 0 5px; width: 1px; }
-.flow i { position: absolute; left: -3px; top: 0; width: 7px; height: 7px; border-radius: 9px; background: var(--color-red); animation: down 7s linear infinite; }
-@keyframes down { from { top: 0; opacity: 0; } 8%, 92% { opacity: 1; } to { top: 100%; opacity: 0; } }
+/* Skills: a point of data travels from station to station and wakes each one up. */
+.station { --size: 3.75rem; position: relative; padding-left: calc(var(--size) + 1.25rem); padding-bottom: 3rem; }
+.station:last-child { padding-bottom: 0; }
+.medal { position: absolute; left: 0; top: 0; z-index: 1; display: grid; place-items: center; width: var(--size); height: var(--size); border-radius: 99px; border: 1px solid var(--color-red); background: var(--color-paper); color: var(--color-red); }
+.track { position: absolute; left: calc(var(--size) / 2); top: var(--size); bottom: 0; width: 1px; background: rgb(26 35 41 / 0.3); }
+.track i { position: absolute; left: -5px; top: 0; width: 11px; height: 11px; margin-top: -5px; border-radius: 99px; background: var(--color-red); opacity: 0; }
+.tech-tile { transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.45s; }
+.tech-tile svg { transition: transform 0.6s cubic-bezier(0.3, 1.5, 0.5, 1); }
 @media (min-width: 64rem) {
-  .flow { inset: 5px 0 auto 0; width: auto; height: 1px; }
-  .flow i { top: -3px; left: 0; animation-name: across; }
-  @keyframes across { from { left: 0; opacity: 0; } 8%, 92% { opacity: 1; } to { left: 100%; opacity: 0; } }
+  .station { --size: 5.25rem; padding: calc(var(--size) + 1.75rem) 0 0; }
+  .track { left: var(--size); right: -2rem; top: calc(var(--size) / 2); bottom: auto; width: auto; height: 1px; }
+  .track i { left: 0; top: 0; margin: -5px 0 0 -5px; }
+}
+@media (hover: hover) {
+  .tech:hover .tech-tile { transform: translateY(-4px) scale(1.08); box-shadow: 0 0.9rem 1.4rem -0.8rem rgb(26 35 41 / 0.55); }
+  .tech:hover .tech-tile svg { transform: rotate(-12deg) scale(1.12); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .row *, .flow i { transition: none !important; animation: none !important; }
+  .row *, .tech * { transition: none !important; animation: none !important; }
 }
