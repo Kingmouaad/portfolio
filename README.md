@@ -170,7 +170,7 @@ The first cover on `/projects` is the exception: `loading="eager"` in `Drawer.ts
 
 **How the films work**
 
-`Scene.tsx` plays a normal `<video>`. On every frame it reads `currentTime` and finds the step that has started, so the captions can never drift away from the picture. Each caption is a button that sets `currentTime`. There is also a Pause button, because a visitor must be able to stop things that move.
+`Scene.tsx` plays a normal `<video>`. On every frame it reads `currentTime` and finds the step that has started, so the captions can never drift away from the picture. Each caption is a button that sets `currentTime`. There is also a Pause button, because a visitor must be able to stop things that move. The page first downloads the whole film (about 2 MB) and plays it from memory. Cloudflare's static files cannot send only a part of a file, and Safari and jumping to a step both need that.
 
 **Reduced motion.** Some people feel sick when things move, and their system has a setting for it. The site respects it:
 

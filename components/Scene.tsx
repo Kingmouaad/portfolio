@@ -31,6 +31,9 @@ export default function Scene({ slug, steps, children }: { slug: string; steps: 
 
   useEffect(() => {
     let frame = 0;
+    let gone = false;
+    const el = video.current!;
+    const file = `/film/${slug}.mp4`;
     const follow = () => {
       const t = video.current!.currentTime + 0.02; // a jump can land just before the step
       const i = Math.max(0, at.findLastIndex((from, n) => n <= last && t >= from));
@@ -43,8 +46,15 @@ export default function Scene({ slug, steps, children }: { slug: string; steps: 
       if (document.querySelector(".flight")) frame = requestAnimationFrame(wait);
       else { play(); follow(); }
     };
-    if (calm()) { still(0); setPlaying(false); follow(); } else wait();
-    return () => cancelAnimationFrame(frame);
+    // Cloudflare's static files cannot send a part of a file, and Safari and jumping to a step need that.
+    // So take the whole film (2 MB) first and play it from memory.
+    fetch(file).then((r) => (r.ok ? r.blob() : Promise.reject())).then(URL.createObjectURL).catch(() => file).then((src) => {
+      if (gone) return URL.revokeObjectURL(src);
+      el.src = src;
+      if (!calm()) return wait();
+      el.addEventListener("loadedmetadata", () => { still(0); setPlaying(false); follow(); }, { once: true });
+    });
+    return () => { gone = true; cancelAnimationFrame(frame); URL.revokeObjectURL(el.src); };
   }, []);
 
   function go(i: number) {
@@ -61,7 +71,7 @@ export default function Scene({ slug, steps, children }: { slug: string; steps: 
   return (
     <div ref={root} className="case-hero">
       <div>{children}</div>
-      <video ref={video} src={`/film/${slug}.mp4`} poster={`/film/${slug}.webp`} aria-label={steps.join(". ")} width={1152} height={864} onEnded={() => setPlaying(false)} muted playsInline preload="auto" className="mx-auto h-auto w-full max-w-[min(46rem,88svh)] self-center rounded-2xl lg:col-start-2 lg:row-span-2 lg:row-start-1" />
+      <video ref={video} poster={`/film/${slug}.webp`} aria-label={steps.join(". ")} width={1152} height={864} onEnded={() => setPlaying(false)} muted playsInline preload="auto" className="mx-auto h-auto w-full max-w-[min(46rem,88svh)] self-center rounded-2xl lg:col-start-2 lg:row-span-2 lg:row-start-1" />
       <div>
         <ol className="max-w-[30rem]">
           {steps.map((s, i) => (
