@@ -1,6 +1,8 @@
 // Everything you will want to edit lives here. Empty strings are hidden on the site.
 export const me = {
   fullName: "Mouaad Benmalti",
+  // Other ways people write it, so a search for any of them can find this site. TODO: add the Arabic spelling.
+  otherNames: ["Benmalti Mouaad", "Mouad Benmalti", "Benmalti Mouad", "Mouaad Ben Malti", "Moad Benmalti", "Muaad Benmalti", "Kingmouaad"],
   photo: "", // TODO: put a portrait in /public and write "/me.jpg". Until then a drawn figure is shown.
   role: "Software engineer and web developer, between data engineering and data science",
   intro:

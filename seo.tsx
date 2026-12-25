@@ -24,7 +24,7 @@ export const personData = {
   "@type": "Person",
   ...person,
   name: me.fullName,
-  alternateName: me.fullName.split(" ").reverse().join(" "),
+  alternateName: me.otherNames,
   url: site,
   image: `${site}/og/home.jpg`,
   jobTitle: ["Software engineer", "Web developer", "Data engineer", "Data scientist"],
@@ -34,7 +34,7 @@ export const personData = {
   knowsAbout: me.skills.flatMap(([, list]) => list.split(", ")),
 };
 
-export const websiteData = { "@type": "WebSite", "@id": `${site}/#website`, url: site, name: me.fullName, inLanguage: ["en", "fr"], publisher: person };
+export const websiteData = { "@type": "WebSite", "@id": `${site}/#website`, url: site, name: me.fullName, alternateName: ["Benmalti Mouaad", "benmaltimouaad.com"], inLanguage: ["en", "fr"], publisher: person };
 
 export const projectListData = {
   "@type": "ItemList",

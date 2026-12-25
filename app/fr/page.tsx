@@ -40,7 +40,7 @@ export default function French() {
           <div>
             <h1 className="text-name tracking-[-0.045em] text-balance">Développeur web à Mostaganem</h1>
             <p data-late className="mt-10 max-w-[34rem] text-title text-balance">Je m’appelle {me.fullName}. Ingénieur logiciel, je conçois des applications complètes, de la base de données à l’écran.</p>
-            <p data-late className="mt-4 max-w-[34rem] text-soft text-pretty">J’étudie à l’université et je travaille entre le développement logiciel, l’ingénierie des données et la data science. Je suis disponible en freelance à Mostaganem et à distance dans toute l’Algérie.</p>
+            <p data-late className="mt-4 max-w-[34rem] text-soft text-pretty">J’étudie à l’université et je travaille entre le développement logiciel, l’ingénierie des données et la data science. Je suis disponible en freelance à Mostaganem et à distance dans toute l’Algérie. Mon nom s’écrit aussi Benmalti Mouaad ou Mouad Benmalti.</p>
             <div data-late className="mt-8 flex flex-wrap items-center gap-3">
               <a href="#contact" className="pill bg-ink text-paper hover:bg-red">Parler de votre projet</a>
               <Socials hover="hover:bg-ink hover:text-paper" />
