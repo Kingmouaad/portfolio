@@ -164,6 +164,7 @@ export const projects: Project[] = [
       "A like shows before the server has answered",
       "If the server says no, the like takes itself back",
     ],
+    live: "https://majlis.benmaltimouaad.com",
     code: "https://github.com/Kingmouaad/MAJLIS-Community",
     sections: [
       {
@@ -176,7 +177,7 @@ export const projects: Project[] = [
         title: "What I built",
         text: [
           "Posts with up to four photos, replies, likes, reposts, follows and mentions, with notifications, hashtags and search. It has a light and a dark theme, and a tab bar on phones.",
-          "It runs on my computer for now. Photos are saved in a local folder, which has to change before it can go online.",
+          "Photos are made smaller in the browser before they are sent, and kept in private storage that only the app can reach.",
         ],
       },
       {
@@ -205,6 +206,7 @@ export const projects: Project[] = [
       "Issue it, and it gets a number and is locked",
       "The month’s total is ready to declare",
     ],
+    live: "https://fatoora.benmaltimouaad.com",
     code: "https://github.com/Kingmouaad/Fatoora",
     sections: [
       {
@@ -272,6 +274,7 @@ export const projects: Project[] = [
       "Retention shows who came back each week",
       "What you can change depends on your role",
     ],
+    live: "https://cadence.benmaltimouaad.com",
     code: "https://github.com/Kingmouaad/Cadence",
     sections: [
       {
