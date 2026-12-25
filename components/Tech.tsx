@@ -5,6 +5,7 @@ const drawn: Record<string, string> = {
   pgvector: "M4 20 19 5M12 5h7v7M4 20h.01M8 7h.01M16 17h.01M5 12h.01",
   "Text classification": "M3 6h8M3 12h8M3 18h8M14 6h2M14 12h2M14 18h2M20 6h.01M20 12h.01M20 18h.01",
   "Vector search": "M15.5 15.5 21 21M10 17a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM8 9h.01M12 8h.01M10 12h.01",
+  Zustand: "M5.3 9.6A3 3 0 1 1 9 5.6M18.7 9.6A3 3 0 1 0 15 5.6M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM9 11.5h.01M15 11.5h.01M10.5 15.5h3",
   "pdf.js": "M6 2.5h8l5 5v14H6zM14 2.5v5h5M9.5 12.5h6M9.5 16.5h4",
 };
 const onDark = ["GSAP", "Vitest", "JavaScript"]; // bright logos need a dark tile

@@ -16,8 +16,8 @@ export const me = {
   skills: [
     ["Data", "PostgreSQL, pgvector, SQLite, SQLAlchemy, Prisma"],
     ["Machine learning", "Python, scikit-learn, Text classification, Vector search"],
-    ["Backend", "FastAPI, Node.js, Supabase"],
-    ["Interface", "TypeScript, React, Next.js, Tailwind CSS, GSAP"],
+    ["Backend", "FastAPI, Node.js, Supabase, Better Auth, Zod"],
+    ["Interface", "TypeScript, React, Next.js, Zustand, Tailwind CSS, GSAP"],
     ["Desktop and testing", "Electron, Vitest, GitHub Actions"],
   ],
   otherSkills: "C, Java, HTML, CSS, JavaScript, React Router, pandas, NumPy, Matplotlib",
