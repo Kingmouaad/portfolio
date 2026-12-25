@@ -84,14 +84,6 @@
   .case-hero { grid-template: auto 1fr / 5fr 6fr; min-height: calc(100svh - 5.5rem); }
 }
 
-/* Scenes are drawn in em on a 28em wide stage, so they scale as one picture. */
-.stage-box { container-type: inline-size; width: 100%; max-width: min(46rem, 88svh); margin-inline: auto; }
-.stage { position: relative; height: 25em; font: 500 calc(100cqw / 28) / 1.35 var(--font-sans); }
-.stage * { position: relative; }
-.stage .abs { position: absolute; }
-.card { border-radius: 0.8em; background: #fff; color: #1a2329; box-shadow: 0 1.4em 2.6em -1.6em rgb(0 0 0 / 0.5); }
-.bar { height: 0.5em; border-radius: 1em; background: currentColor; opacity: 0.16; }
-
 /* Skills: a point of data travels from station to station and wakes each one up. */
 .station { --size: 3.75rem; position: relative; padding-left: calc(var(--size) + 1.25rem); padding-bottom: 3rem; }
 .station:last-child { padding-bottom: 0; }

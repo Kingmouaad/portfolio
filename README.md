@@ -2,7 +2,7 @@
 
 **Live: [benmaltimouaad.com](https://benmaltimouaad.com)**
 
-My portfolio: eight projects, each with an animated walkthrough and real screenshots. It is in English, with a home page in French.
+My portfolio: eight projects, each with a short film and real screenshots. It is in English, with a home page in French.
 
 - **Built with** Next.js 16, React 19, TypeScript, Tailwind CSS 4 and GSAP
 - **Hosted** on Cloudflare as plain files. No server, no database
@@ -44,13 +44,14 @@ shots: [
 
 `alt` is what a blind visitor hears instead of the picture, so describe what it shows. `caption` is optional. Use it only when it adds something. One phone screen per project is enough: `components/Shots.tsx` shows only the first.
 
-**A new project** needs five things:
+**A new project** needs these things:
 
 | What | Where |
 | --- | --- |
 | The text: `slug`, `title`, `line`, `year`, `stack`, `cover`, `alt`, `color`, `ink`, `steps`, `code`, `sections` | `projects` in `content.ts`. TypeScript tells you what is missing |
 | A square logo | `public/logos/<slug>.svg` |
-| The animated walkthrough, one part for each of the `steps` | `scenes` in `components/Scene.tsx`. Without it, the page cannot be built |
+| The film, 4:3 and silent, and its first picture | `public/film/<slug>.mp4` and `.webp`. Aim for about 2 MB |
+| The second when each of the `steps` starts, then the length of the film | `films` in `components/Scene.tsx`. Without it, the page breaks |
 | The picture for link previews, 1200 x 630 | `public/og/<slug>.jpg` |
 | A French sentence (optional) | `lines` in `app/fr/page.tsx`. Without it, the French page skips the project |
 
@@ -163,10 +164,13 @@ The first cover on `/projects` is the exception: `loading="eager"` in `Drawer.ts
 
 **How GSAP is used**
 
-- `Scene.tsx` plays one **timeline** for each project: a list of movements with names (`s0`, `s1`…). The captions are buttons that jump to a name. There is also a Pause button, because a visitor must be able to stop things that move.
 - `Reveal.tsx` brings in the big name, and darkens sentences as you scroll.
 - `OpenLink.tsx` makes a project's colour grow to fill the screen. If the next page never arrives, a timer removes the colour after 6 seconds. An animation must never trap anyone.
 - `useGSAP` cleans up when a component leaves the page.
+
+**How the films work**
+
+`Scene.tsx` plays a normal `<video>`. On every frame it reads `currentTime` and finds the step that has started, so the captions can never drift away from the picture. Each caption is a button that sets `currentTime`. There is also a Pause button, because a visitor must be able to stop things that move.
 
 **Reduced motion.** Some people feel sick when things move, and their system has a setting for it. The site respects it:
 
@@ -174,7 +178,7 @@ The first cover on `/projects` is the exception: `loading="eager"` in `Drawer.ts
 gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => { … });
 ```
 
-The code inside runs only if the visitor has *not* asked for less motion. In `Scene.tsx` nothing plays by itself: each caption shows the finished picture of its step. The information stays, only the movement goes.
+The code inside runs only if the visitor has *not* asked for less motion. In `Scene.tsx` nothing plays by itself: each caption shows a still picture from its step. The information stays, only the movement goes.
 
 **Keyboard and screen readers**
 
@@ -188,8 +192,8 @@ The code inside runs only if the visitor has *not* asked for less motion. In `Sc
 **One file for the content**
 *Problem:* text and links change often. *Options:* write them in the components, use a CMS (a website for editing content), or use one typed file. *Choice:* `content.ts`. *Cost:* only someone who can edit code can change a word. *The CMS is better when* people who do not code must publish.
 
-**Animations drawn in code, not videos**
-*Problem:* show how a project works in a few seconds. *Options:* a screen recording, or HTML moved by GSAP. *Choice:* GSAP. It stays sharp at every size, uses the project's colours, and its captions are real text. *Cost:* each project needs its own drawing, and `Scene.tsx` is the longest component. *A video is better when* you must show the real app moving.
+**Films, not animations drawn in code**
+*Problem:* show how a project works in a few seconds, and make people want to look. *Options:* a screen recording, HTML moved by GSAP, or a film. *Choice:* first GSAP, then films. The photos were made with an image model, and the movement and the text were drawn on a canvas. `Scene.tsx` went from 395 lines to about 80. *Cost:* about 2 MB for each project page, and text inside a film cannot be read by a screen reader, so the captions stay real text on the page. *Drawing in code is better when* the picture must react to the visitor or change often.
 
 **Two layouts for the screenshots**
 *Problem:* a wide screen and a phone screen have very different shapes. *Options:* the same card for all, a carousel, or a layout that depends on what the project has. *Choice:* the last one, in `Shots.tsx`. With a phone screen, it stands in a coloured column and stays in view while the wide ones scroll past. Without one, the wide screens step from side to side. *Cost:* two cases to test. *A carousel is better when* there are many similar pictures.
@@ -239,5 +243,5 @@ No. An image that is visible at once should load at once, or the page feels slow
 
 <details><summary>What do you do for a visitor who asked for reduced motion?</summary>
 
-I remove the movement and keep the information. The walkthrough shows the finished picture of each step, and the visitor chooses the step.
+I remove the movement and keep the information. The film stays still and shows one picture of each step, and the visitor chooses the step.
 </details>

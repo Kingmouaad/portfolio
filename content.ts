@@ -386,9 +386,9 @@ export const projects: Project[] = [
     color: "#212d42",
     ink: "#f3e9da",
     steps: [
-      "Eight garments, each on its own colour",
-      "One strip opens, and you pick a size",
-      "Five people order the last coat at once",
+      "A coat starts as one piece of cloth",
+      "It is cut, sewn and given a number",
+      "In the shop, five people want the last one",
       "One of them gets it, and the stock stops at zero",
     ],
     live: "https://plate.benmaltimouaad.com",
