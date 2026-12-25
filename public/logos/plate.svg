@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs><linearGradient id="plate-tile" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#cf9a60"/><stop offset="1" stop-color="#a06a33"/></linearGradient></defs>
+  <rect width="512" height="512" rx="116" fill="url(#plate-tile)"/>
+  <!-- a P: the edge of a coat, cut like cloth, and a button -->
+  <path fill="#111" fill-rule="evenodd" transform="translate(48 60) scale(6)" d="M10 4h13v46L10 60zM27 8.6A20 20 0 1 1 27 39.4zM38.7 18a3.2 3.2 0 1 0 0 .01zM50.7 18a3.2 3.2 0 1 0 0 .01zM38.7 30a3.2 3.2 0 1 0 0 .01zM50.7 30a3.2 3.2 0 1 0 0 .01z"/>
+</svg>
