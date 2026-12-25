@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Contact from "@/components/Contact";
 import Socials from "@/components/Icons";
+import Logo from "@/components/Logo";
 import Nav from "@/components/Nav";
 import Portrait from "@/components/Portrait";
 import Reveal from "@/components/Reveal";
@@ -34,7 +35,13 @@ export default function Home() {
         </section>
 
         <section id="work" aria-label="Work" className="scroll-mt-6">
-          {projects.map((p) => <Row key={p.slug} project={p} />)}
+          <div>{projects.filter((p) => p.home).map((p) => <Row key={p.slug} project={p} />)}</div>
+          <div className="wrap pt-[clamp(2.5rem,5vw,4.5rem)]">
+            <Link href="/projects" className="more group inline-flex flex-wrap items-center gap-x-6 gap-y-4 rounded-full">
+              <span className="pill bg-ink text-paper group-hover:bg-red">See more projects</span>
+              <span className="flex">{projects.filter((p) => !p.home).map((p) => <Logo key={p.slug} slug={p.slug} className="size-12" />)}</span>
+            </Link>
+          </div>
         </section>
 
         <section className="wrap py-section">

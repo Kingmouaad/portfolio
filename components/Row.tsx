@@ -1,4 +1,4 @@
-import Glyph from "@/components/Glyph";
+import Logo from "@/components/Logo";
 import OpenLink from "@/components/OpenLink";
 import Words from "@/components/Words";
 import type { Project } from "@/content";
@@ -16,7 +16,7 @@ export default function Row({ project: p, note, className = "" }: { project: Pro
           {p.line}
           <span className="go hidden font-sans text-base font-medium md:block">See how it works</span>
         </span>
-        <Glyph slug={p.slug} />
+        <Logo slug={p.slug} className="size-16 md:size-[5.5rem]" />
       </div>
     </OpenLink>
   );

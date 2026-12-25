@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="pdf-vocabulary-reader-tile" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4b3226"/><stop offset="1" stop-color="#15161a"/></linearGradient>
+    <linearGradient id="pdf-vocabulary-reader-left"><stop stop-color="#fdf6e6"/><stop offset=".75" stop-color="#e9dcc0"/><stop offset="1" stop-color="#bda983"/></linearGradient>
+    <linearGradient id="pdf-vocabulary-reader-right"><stop stop-color="#cfbe9b"/><stop offset=".22" stop-color="#fbf4e4"/><stop offset="1" stop-color="#fffdf6"/></linearGradient>
+    <linearGradient id="pdf-vocabulary-reader-word" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffa36f"/><stop offset="1" stop-color="#d2582b"/></linearGradient>
+    <linearGradient id="pdf-vocabulary-reader-beam" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#ff9a63" stop-opacity=".75"/><stop offset="1" stop-color="#ff9a63" stop-opacity=".1"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#pdf-vocabulary-reader-tile)"/>
+  <path d="M256 214c-50-34-112-42-180-30v232c68-12 130-2 180 32 50-34 112-44 180-32V184c-68-12-130-4-180 30z" fill="#7d4a31" transform="translate(0 14)"/>
+  <path d="M256 214c-50-34-112-42-180-30v232c68-12 130-2 180 32z" fill="url(#pdf-vocabulary-reader-left)"/>
+  <path d="M256 214c50-34 112-42 180-30v232c-68-12-130-2-180 32z" fill="url(#pdf-vocabulary-reader-right)"/>
+  <g fill="none" stroke="#7a6c55" stroke-width="16" stroke-linecap="round">
+    <path d="M112 242c36-3 68 2 104 16M112 298c36-3 68 2 104 16M112 354c26-2 46 0 68 6"/>
+    <path d="M296 370c36-14 68-19 104-16"/>
+  </g>
+  <!-- the word leaves its line and stays with you -->
+  <path d="M292 314c38-15 72-20 112-17l28-151-168 36z" fill="url(#pdf-vocabulary-reader-beam)"/>
+  <path d="M296 313c36-14 68-19 104-16" fill="none" stroke="#b34a22" stroke-width="12" stroke-linecap="round" stroke-dasharray="1 22"/>
+  <g transform="rotate(-11 346 130)">
+    <rect x="240" y="88" width="212" height="88" rx="30" fill="#000" opacity=".28" transform="translate(0 12)"/>
+    <rect x="240" y="88" width="212" height="88" rx="30" fill="url(#pdf-vocabulary-reader-word)"/>
+    <path d="M276 132h84M392 132h24" stroke="#fff4e6" stroke-width="20" stroke-linecap="round"/>
+  </g>
+</svg>

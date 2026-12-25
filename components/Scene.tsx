@@ -110,7 +110,8 @@ const marfa: Build = (tl) => {
 };
 
 /* ---------- Lumina: write, publish, react, protected ---------- */
-const Heart = () => <svg viewBox="0 0 24 24" className="heart inline-block size-[1.5em]" fill="#c2412e" aria-hidden="true"><path d="M12 21S3 14.6 3 8.6A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 9 1.6C21 14.6 12 21 12 21z" /></svg>;
+const heart = "M12 21S3 14.6 3 8.6A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 9 1.6C21 14.6 12 21 12 21z";
+const Heart = () => <svg viewBox="0 0 24 24" className="heart inline-block size-[1.5em]" fill="#c2412e" aria-hidden="true"><path d={heart} /></svg>;
 function Lumina() {
   return (
     <>
@@ -178,10 +179,150 @@ const luxe: Build = (tl, q) => {
     .to({}, { duration: 0.9 }).addLabel("s3").to(".prod", { scale: 0.25, y: "2em", opacity: 0, duration: 0.5, ease: "power2.in" }).from(".cart", rise).from(".ci", pop).fromTo(n, { v: 1 }, { v: 2, duration: 0.8, ease: "steps(1)", onUpdate: show, onStart: show }).to(".qty", { scale: 1.15, duration: 0.15, yoyo: true, repeat: 1 }).to({}, { duration: 1.4 });
 };
 
+/* ---------- Majlis: write, publish, like at once, roll back ---------- */
+const Face = ({ c }: { c: string }) => <i className="block size-[2.6em] shrink-0 rounded-full" style={{ background: c }} />;
+const feed = [["linear-gradient(135deg, #2f6f6a, #9fd0bf)", "w-[92%]", "w-[64%]"], ["linear-gradient(135deg, #4b3f8f, #c3b3f2)", "w-[80%]", "w-[88%]"]];
+function Majlis() {
+  return (
+    <>
+      <div className="comp abs inset-x-[1em] top-[3.5em] bg-white p-[1.8em] text-[#201e1d]">
+        <div className="flex gap-[1em]">
+          <Face c="linear-gradient(135deg, #ec3013, #f9b28d)" />
+          <p className="min-h-[6.6em] flex-1 text-[1.45em] leading-[1.35]">{"Tea on the roof after sunset. Bring a book, or just yourself. #algiers".split(" ").map((w, i) => <span key={i}><span className={`mw inline-block ${w[0] === "#" ? "text-[#c9270d]" : ""}`}>{w}</span> </span>)}</p>
+        </div>
+        <div className="mt-[1.2em] flex items-center justify-end gap-[1.2em] border-t border-[#201e1d33] pt-[1.2em]">
+          <svg viewBox="0 0 24 24" className="size-[2.4em] -rotate-90" fill="none" strokeWidth="3" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#201e1d22" /><circle className="count" cx="12" cy="12" r="9" stroke="#ec3013" pathLength="1" strokeDasharray=".14 1" /></svg>
+          <span className="send bg-[#201e1d] px-[1.4em] py-[0.6em] font-bold text-white">Post</span>
+        </div>
+      </div>
+      {feed.map(([c, a, b], i) => (
+        <div key={c} className="old abs inset-x-0 flex h-[7.6em] gap-[1em] bg-white p-[1.4em]" style={{ top: `${(i + 1) * 8.4}em` }}>
+          <Face c={c} /><div className="grid flex-1 content-start gap-[0.8em] pt-[0.5em]"><div className="bar w-[30%]" /><div className={`bar ${a}`} /><div className={`bar ${b}`} /></div>
+        </div>
+      ))}
+      <div className="mine abs inset-x-0 top-0 bg-white px-[1.4em] py-[1.1em] text-[#201e1d]">
+        <div className="flex gap-[1em]"><Face c="linear-gradient(135deg, #ec3013, #f9b28d)" /><p className="flex-1 text-[1.1em]">Tea on the roof after sunset. Bring a book, or just yourself. <span className="text-[#c9270d]">#algiers</span></p></div>
+        <div className="mt-[0.7em] flex items-center gap-[0.5em] pl-[3.6em]">
+          <span className="grid size-[1.7em]">
+            <svg viewBox="0 0 24 24" className="abs inset-0 size-full" fill="none" stroke="#201e1d" strokeWidth="2" aria-hidden="true"><path d={heart} /></svg>
+            <svg viewBox="0 0 24 24" className="liked abs inset-0 size-full" fill="#ec3013" aria-hidden="true"><path d={heart} /></svg>
+          </span>
+          <span className="w-[2em]"><span className="n0">11</span><b className="n1 abs left-0 font-bold text-[#c9270d]">12</b></span>
+        </div>
+      </div>
+      <div className="wire abs left-1/2 top-[9em] h-[7em] w-px border-l-[0.16em] border-dashed border-[#1f0d0866]"><i className="ball abs -left-[0.63em] -top-[0.5em] size-[1.1em] rounded-full bg-[#1f0d08]" /></div>
+      <div className="srv abs inset-x-[7em] top-[16em] bg-[#1f0d08] p-[1.2em] text-center text-[#ffe3da]"><b className="block text-[1.2em] font-bold">Server</b><span className="wait">Is this post still there?</span><span className="no abs inset-x-0 bottom-[1.2em]">No, it was just deleted</span></div>
+      <div className="toast abs inset-x-[3em] bottom-0 bg-white p-[0.8em] text-center text-[#201e1d]">That post is no longer here</div>
+    </>
+  );
+}
+const majlis: Build = (tl) => {
+  tl.addLabel("s0").from(".comp", { ...rise, y: "4em" }).from(".mw", { opacity: 0, y: "0.4em", duration: 0.2, stagger: 0.09 }).from(".count", { strokeDasharray: "0 1", duration: 1.2, ease: "none" }, "<").to(".send", { scale: 0.92, duration: 0.12, yoyo: true, repeat: 1 }, "+=0.5")
+    .to({}, { duration: 0.5 }).addLabel("s1").to(".comp", { opacity: 0, y: "-3em", scale: 0.9, duration: 0.4 }).from(".old", { opacity: 0, duration: 0.4 }, "<0.2").from(".old", { y: "-8.4em", duration: 0.6, ease: "back.out(1.3)", stagger: { each: 0.07, from: "end" } }, "+=0.5").from(".mine", { opacity: 0, y: "-6em", duration: 0.6, ease: "back.out(1.3)" }, "<0.1")
+    .to({}, { duration: 1 }).addLabel("s2").to(".old", { opacity: 0, y: "3em", duration: 0.4 }).from(".wire, .srv", { opacity: 0, duration: 0.4 }).from(".liked", { scale: 0, duration: 0.6, ease: "elastic.out(1, 0.4)" }, "+=0.3").to(".n0", { opacity: 0, duration: 0.01 }, "<").from(".n1", { opacity: 0, y: "0.8em", duration: 0.25 }, "<").to(".ball", { top: "6.4em", duration: 1.1, ease: "power1.inOut" }, "+=0.1")
+    .to({}, { duration: 0.9 }).addLabel("s3").to(".wait", { opacity: 0, duration: 0.2 }).from(".no", { opacity: 0, duration: 0.3 }).to(".srv", { x: "0.4em", duration: 0.07, yoyo: true, repeat: 5 }, "<").to(".ball", { top: "-0.5em", duration: 0.7, ease: "power1.in" }, "+=0.4").to(".liked", { scale: 0, duration: 0.3, ease: "back.in(2)" }).to(".n1", { opacity: 0, y: "-0.8em", duration: 0.25 }, "<").to(".n0", { opacity: 1, duration: 0.2 }).from(".toast", { ...rise, y: "3em" }, "<").to({}, { duration: 1.6 });
+};
+
+/* ---------- Fatoora: write, add up, issue, declare ---------- */
+const lines = [["Site web", 85000], ["Hébergement", 12000]] as const;
+const dinars = (n: number) => n.toLocaleString("fr-FR", { minimumFractionDigits: 2 });
+function Fatoora() {
+  return (
+    <>
+      <div className="form abs left-0 top-[2.5em] grid w-[12.4em] gap-[0.8em] rounded-[0.9em] bg-[#0a1511] p-[1.2em] text-[#eef3ee]">
+        <b className="text-[1.2em] font-medium">New invoice</b>
+        {lines.map(([name, price]) => (
+          <div key={name} className="grid gap-[0.4em] rounded-[0.5em] border border-[#ffffff22] p-[0.7em]"><span className="ink-in">{name}</span><span className="ink-in text-[#8fe0bb]">{dinars(price)}</span></div>
+        ))}
+        <span className="issue rounded-[0.5em] bg-[#35b182] py-[0.7em] text-center text-[#06281c]">Issue invoice</span>
+      </div>
+      <div className="doc abs card right-0 top-0 h-[24em] w-[16.4em] rounded-[0.5em] p-[1.5em]">
+        <div className="flex items-start justify-between"><div className="grid w-[5em] gap-[0.5em]"><div className="bar" /><div className="bar w-[70%]" /></div><div className="text-right"><b className="block text-[1.35em] leading-none font-bold tracking-[0.05em]">FACTURE</b><span className="draft">Brouillon</span><span className="num abs bottom-0 right-0 font-bold whitespace-nowrap text-[#13774f]">FAC-2026-014</span></div></div>
+        <div className="mt-[1.4em] border-t-[0.15em] border-current">
+          {lines.map(([name, price]) => <div key={name} className="ln flex justify-between border-b border-[#1a232922] py-[0.8em]"><span>{name}</span><span>{dinars(price)}</span></div>)}
+        </div>
+        <div className="mt-[1em] ml-auto grid w-[11.4em] gap-[0.5em]">
+          <div className="tot flex justify-between opacity-75"><span>Sous-total</span><span>{dinars(97000)}</span></div>
+          <div className="tot flex justify-between opacity-75"><span>Timbre 1%</span><span>{dinars(970)}</span></div>
+          <div className="tot flex justify-between border-t-[0.15em] border-current pt-[0.5em] font-bold"><span>Total</span><span className="whitespace-nowrap"><span className="sum">{dinars(97970)}</span> DA</span></div>
+        </div>
+        <svg viewBox="0 0 48 48" className="lock abs bottom-[0.6em] left-[1.4em] size-[3.2em] -rotate-12" fill="none" stroke="#d63c1f" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="21" /><path d="M16 23h16v11H16zM19 23v-4a5 5 0 0 1 10 0v4" /></svg>
+      </div>
+      <div className="decl abs card inset-x-[2.5em] top-[5em] p-[2em] text-center">
+        <span className="opacity-65">To declare this month</span>
+        <b className="mt-[0.2em] block text-[2.6em] leading-[1.2] font-medium whitespace-nowrap">{dinars(97970)} DA</b>
+        <div className="mt-[1.4em] grid grid-cols-10 gap-[0.35em]">{Array.from({ length: 20 }, (_, i) => <i key={i} className={`day block h-[1.5em] rounded-[0.3em] ${i === 19 ? "bg-[#ff5a3c]" : "bg-[#1a232918]"}`} />)}</div>
+        <span className="copy mt-[1.6em] inline-block rounded-full bg-[#13774f] px-[1.6em] py-[0.6em] text-white">Copy the amount</span>
+      </div>
+    </>
+  );
+}
+const fatoora: Build = (tl, q) => {
+  const n = { v: 97970 };
+  const show = () => void (q(".sum")[0].textContent = dinars(Math.round(n.v)));
+  tl.addLabel("s0").from(".form", { ...rise, x: "-2em" }).from(".doc", { ...rise, y: "5em", rotation: 3 }, "<0.15");
+  [0, 1].forEach((i) => tl.from(q(".ink-in").slice(i * 2, i * 2 + 2), { clipPath: "inset(0 100% 0 0)", duration: 0.4, ease: "none", stagger: 0.35 }, "+=0.2").from(q(".ln")[i], { opacity: 0, x: "-7em", duration: 0.5, ease: "power3.out" }));
+  tl.to({}, { duration: 0.9 }).addLabel("s1").from(".tot", { ...rise, stagger: 0.25 }).fromTo(n, { v: 0 }, { v: 97970, duration: 1.2, ease: "power2.out", onUpdate: show }, "-=0.5")
+    .to({}, { duration: 0.9 }).addLabel("s2").to(".issue", { scale: 0.92, duration: 0.12, yoyo: true, repeat: 1 }).to(".draft", { opacity: 0, duration: 0.2 }).from(".num", { opacity: 0, y: "0.8em", duration: 0.4 }).from(".lock", { scale: 2.6, opacity: 0, duration: 0.45, ease: "power4.in" }).to(".doc", { y: "0.3em", duration: 0.08, yoyo: true, repeat: 1 }).to(".form", { opacity: 0.35, duration: 0.3 }, "<")
+    .to({}, { duration: 1.1 }).addLabel("s3").to(".form", { opacity: 0, x: "-3em", duration: 0.3 }).to(".doc", { scale: 0.2, x: "-5.8em", y: "-1em", opacity: 0, duration: 0.6, ease: "power2.in" }, "<").from(".decl", pop).from(".day", { ...pop, stagger: 0.03 }).from(".copy", rise).to({}, { duration: 1.4 });
+};
+
+/* ---------- Cadence: rows, a period and the one before, retention, roles ---------- */
+const events = [["Visit", "/pricing"], ["Sign up", "Free plan"], ["Payment", "Pro plan"], ["Visit", "/docs"], ["Cancelled", "Pro plan"]];
+const weeks = [[100, 72, 61, 54, 50], [100, 68, 57, 49], [100, 75, 66], [100, 70], [100]];
+function Cadence() {
+  return (
+    <>
+      <div className="log abs card inset-x-[2em] top-[1.5em] overflow-hidden">
+        {events.map(([a, b], i) => <div key={i} className="ev grid grid-cols-[1em_7em_1fr_4em] items-center gap-[0.9em] border-b border-[#1a23291a] px-[1.4em] py-[1.15em] last:border-0"><i className={`block size-[0.8em] rounded-full ${a === "Cancelled" ? "bg-[#cf3339]" : a === "Payment" ? "bg-[#0e7f40]" : "bg-[#7c5cff]"}`} /><b className="font-medium">{a}</b><span className="opacity-65">{b}</span><span className="bar" /></div>)}
+      </div>
+      <div className="trend abs card inset-x-0 top-[1em] p-[1.6em]">
+        <div className="flex items-center justify-between"><b className="text-[1.3em] font-medium">Active users</b><span className="flex gap-[0.4em]">{["7D", "30D", "90D"].map((t) => <span key={t} className="rounded-full px-[0.9em] py-[0.3em]">{t}{t === "30D" && <b className="pick abs inset-0 grid place-items-center rounded-full bg-[#7c5cff] font-medium text-white">30D</b>}</span>)}</span></div>
+        <svg viewBox="0 0 100 52" className="mt-[1.2em] block w-full overflow-visible" fill="none" aria-hidden="true">
+          <path d="M0 13h100M0 26h100M0 39h100" stroke="#1a232914" strokeWidth=".4" />
+          <path className="area" d="M0 40C10 36 16 38 24 31s14-1 22-8 14-3 24-9 18-2 30-9v47H0z" fill="#7c5cff" opacity=".14" />
+          <path className="before" d="M0 45c12-3 18 1 28-4s18-1 28-6 22 0 44-9" stroke="#1a232988" strokeWidth=".9" strokeDasharray="2 2" />
+          <path className="now" d="M0 40C10 36 16 38 24 31s14-1 22-8 14-3 24-9 18-2 30-9" stroke="#7c5cff" strokeWidth="1.5" strokeLinecap="round" pathLength="1" strokeDasharray="1" />
+          <circle className="tip" cx="99" cy="5.5" r="2" fill="#7c5cff" />
+        </svg>
+        <div className="key mt-[0.8em] flex gap-[1.6em]"><span className="text-[#5a3fd6]">These 30 days</span><span className="opacity-65">The 30 before</span></div>
+      </div>
+      <div className="keep abs card inset-x-0 top-[1.5em] grid gap-[0.5em] p-[1.6em]">
+        <b className="mb-[0.4em] text-[1.3em] font-medium">Came back each week</b>
+        {weeks.map((w, r) => <div key={r} className="grid grid-cols-5 gap-[0.5em]">{w.map((v, c) => <span key={c} data-week={c} className={`grid h-[2.9em] place-items-center rounded-[0.5em] ${v > 60 ? "text-white" : ""}`} style={{ background: `color-mix(in oklab, #6a48f5 ${v > 60 ? Math.min(100, v + 20) : v * 0.6}%, #eeeafc)` }}>{v}%</span>)}</div>)}
+      </div>
+      <div className="who abs inset-x-0 top-[2em] flex justify-center gap-[0.6em]">
+        {["Owner", "Admin", "Member", "Viewer"].map((r) => <span key={r} className="rounded-full border border-[#1a133855] px-[1.1em] py-[0.4em]">{r}</span>)}
+        <i className="sel abs top-0 rounded-full border-[0.2em] border-[#1a1338]" />
+      </div>
+      <div className="person abs card inset-x-[2em] top-[7em] p-[1.8em]">
+        <div className="flex items-center gap-[1.1em]"><Face c="linear-gradient(135deg, #7c5cff, #f2b8d8)" /><div className="grid flex-1 gap-[0.7em]"><div className="bar w-[50%]" /><div className="bar w-[75%]" /></div></div>
+        <div className="mt-[1.6em] flex gap-[0.8em]"><span className="act flex-1 rounded-[0.5em] bg-[#5a3fd6] py-[0.7em] text-center text-white">Edit</span><span className="act flex-1 rounded-[0.5em] border border-[#1a232944] py-[0.7em] text-center">Export</span><span className="act boss flex-1 rounded-[0.5em] border border-[#1a232944] py-[0.7em] text-center">Team</span></div>
+        <span className="look abs inset-x-0 bottom-[2.4em] text-center opacity-70">Look at everything, change nothing</span>
+      </div>
+    </>
+  );
+}
+const cadence: Build = (tl, q) => {
+  // the ring is measured on the real pills, in em, so it still fits when the stage changes size
+  const pills = q(".who > span");
+  const em = parseFloat(getComputedStyle(pills[0]).fontSize);
+  const at = (i: number) => ({ left: `${pills[i].offsetLeft / em}em`, width: `${pills[i].offsetWidth / em}em`, height: `${pills[i].offsetHeight / em}em` });
+  tl.addLabel("s0").from(".log", rise).from(".ev", { opacity: 0, y: "-2em", duration: 0.45, ease: "back.out(1.5)", stagger: 0.3 })
+    .to({}, { duration: 1 }).addLabel("s1").to(".log", { opacity: 0, x: "-3em", duration: 0.4 }).from(".trend", rise).from(".pick", { opacity: 0, scale: 0.6, duration: 0.3 }).from(".now", { strokeDashoffset: 1, duration: 1.1, ease: "power2.inOut" }).from(".area", { opacity: 0, duration: 0.5 }, "-=0.3").from(".tip", { scale: 0, transformOrigin: "50% 50%", duration: 0.4, ease: "back.out(3)" }, "<").from(".before", { clipPath: "inset(0 100% 0 0)", duration: 0.8, ease: "power2.inOut" }).from(".key span", { opacity: 0, duration: 0.3, stagger: 0.15 }, "<")
+    .to({}, { duration: 1.2 }).addLabel("s2").to(".trend", { opacity: 0, x: "-3em", duration: 0.4 }).from(".keep", rise);
+  [0, 1, 2, 3, 4].forEach((w) => tl.from(`[data-week="${w}"]`, { ...pop, duration: 0.4, stagger: 0.05 }, w ? "-=0.2" : undefined));
+  tl.to({}, { duration: 1.2 }).addLabel("s3").to(".keep", { opacity: 0, x: "-3em", duration: 0.4 }).from(".who", rise).from(".person", rise, "<0.15").from(".look", { opacity: 0, duration: 0.01 }, "<")
+    .fromTo(".sel", { ...at(0), opacity: 0 }, { opacity: 1, duration: 0.3 }).to(".sel", { ...at(2), duration: 0.5, ease: "power3.inOut" }, "+=0.6").to(".boss", { opacity: 0, scale: 0.7, duration: 0.3 }).to(".sel", { ...at(3), duration: 0.4, ease: "power3.inOut" }, "+=0.7").to(".act:not(.boss)", { opacity: 0, scale: 0.7, duration: 0.3, stagger: 0.1 }).fromTo(".look", { opacity: 0 }, { opacity: 0.7, duration: 0.3, immediateRender: false }).to({}, { duration: 1.4 });
+};
+
 const scenes: Record<string, [() => React.ReactNode, Build]> = {
   "cafeteria-ai": [Cafeteria, cafeteria],
   "pdf-vocabulary-reader": [Reader, reader],
   marfa3: [Marfa, marfa],
+  majlis: [Majlis, majlis],
+  fatoora: [Fatoora, fatoora],
+  cadence: [Cadence, cadence],
   lumina: [Lumina, lumina],
   luxe: [Luxe, luxe],
 };

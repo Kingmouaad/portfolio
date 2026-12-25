@@ -39,18 +39,44 @@
 .row:last-child { border-bottom: 1px solid rgb(26 35 41 / 0.28); }
 .row .fill { position: absolute; inset: -1px 0; z-index: -1; background: var(--c); transform: scaleY(0); transform-origin: 50% var(--from, 100%); transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .row .slide { transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.25s; }
-.row .glyph { background: var(--c); color: var(--i); transition: background-color 0.3s, color 0.3s, transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.logo { flex-shrink: 0; filter: drop-shadow(0 0.35rem 0.5rem rgb(10 14 18 / 0.28)); transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .row .go { opacity: 0; transition: opacity 0.3s; }
 @media (hover: hover) {
   .row:hover { color: var(--i); }
   .row:hover .fill { transform: none; }
   .row:hover .slide { transform: translateX(clamp(0px, 1.6vw, 26px)); }
-  .row:hover .glyph { background: var(--i); color: var(--c); transform: scale(1.12) rotate(-4deg); }
+  .row:hover .logo { transform: scale(1.12) rotate(-4deg); }
   .row:hover .go { opacity: 1; }
 }
 .row:focus-visible { outline-offset: -4px; color: var(--i); }
 .row:focus-visible .fill { transform: none; }
 .row:focus-visible .go { opacity: 1; }
+
+/* "See more projects": the logos waiting on the next page fan out. */
+.more .logo + .logo { margin-left: -0.9rem; }
+.more:hover .logo, .more:focus-visible .logo { transform: translateX(calc(var(--n) * 0.7rem)) rotate(calc(var(--n) * 4deg - 4deg)); }
+.more .logo:nth-child(2) { --n: 1; }
+.more .logo:nth-child(3) { --n: 2; }
+
+/* All projects: a drawer of folders. The tabs stay on top, and each folder slides over the one before.
+   A folder only sticks where it fits on the screen, so nothing in it can be out of reach. */
+.drawer { --tabs: 4rem; --most: 40rem; }
+.folder { display: grid; align-items: center; overflow: hidden; background: var(--c); color: var(--i); }
+.folder .logo { transition: none; }
+.mark { scroll-margin-top: calc(var(--tabs) - 1px); }
+.tab { display: flex; align-items: center; justify-content: center; gap: 0.75rem; height: var(--tabs); border-radius: 0.9rem 0.9rem 0 0; background: var(--c); color: var(--i); transform: translateY(0.5rem); transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.tab:hover, .tab:focus-visible, .tab[aria-current] { transform: none; }
+.tab:focus-visible { outline-offset: -4px; }
+.tab span { display: none; }
+@media (min-width: 48rem) { .drawer { --most: 48rem; } }
+@media (min-width: 64rem) {
+  .drawer li { flex: 1 1 0; transition: flex-grow 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .drawer li:has([aria-current]) { flex-grow: 3.4; }
+  .tab[aria-current] span { display: block; }
+}
+@media (min-height: 40rem) {
+  .folder { position: sticky; top: calc(var(--tabs) - 1px); height: calc(min(100svh, var(--most)) - var(--tabs)); }
+}
 
 /* Shared by the case page and the opening animation, which measures it to know where to land. */
 .case-hero { display: grid; gap: 2.5rem clamp(2rem, 5vw, 6rem); align-items: start; padding-block: clamp(1rem, 5svh, 4rem) 4rem; }
@@ -88,5 +114,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .row *, .tech * { transition: none !important; animation: none !important; }
+  .row *, .tech *, .more *, .drawer * { transition: none !important; animation: none !important; }
 }

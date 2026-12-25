@@ -28,7 +28,8 @@ export const me = {
 };
 
 export type Project = {
-  slug: string;
+  slug: string; // its logo is public/logos/<slug>.svg
+  home?: boolean; // also listed on the home page; every project is on /projects
   title: string;
   line: string;
   year: string;
@@ -49,6 +50,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "cafeteria-ai",
+    home: true,
     title: "Cafeteria AI",
     line: "A campus assistant that answers from real data, with no LLM.",
     year: "2026",
@@ -97,6 +99,7 @@ export const projects: Project[] = [
   },
   {
     slug: "pdf-vocabulary-reader",
+    home: true,
     title: "PDF Vocabulary Reader",
     line: "A desktop reader that turns technical books into vocabulary you keep.",
     year: "2026",
@@ -145,8 +148,91 @@ export const projects: Project[] = [
     extra: { src: "/work/pdf-library.webp", alt: "The library screen with recent books and today's review" },
   },
   {
+    slug: "majlis",
+    home: true,
+    title: "Majlis",
+    line: "A quiet social network: newest first, no ranking.",
+    year: "2026",
+    stack: "Next.js, TypeScript, Prisma, PostgreSQL, Better Auth, GSAP",
+    cover: "/work/majlis.webp",
+    alt: "The Majlis home feed, with posts in the middle, and trending hashtags and people to follow at the side",
+    color: "#f0553a",
+    ink: "#1f0d08",
+    steps: [
+      "Write a post, in 500 characters or fewer",
+      "It joins the top of the feed",
+      "A like shows before the server has answered",
+      "If the server says no, the like takes itself back",
+    ],
+    code: "https://github.com/Kingmouaad/MAJLIS-Community",
+    sections: [
+      {
+        title: "The idea",
+        text: [
+          "A majlis is a room where people sit and talk. I wanted a social network that feels like one: the feed is in order of time, and nothing decides for you what is worth reading.",
+        ],
+      },
+      {
+        title: "What I built",
+        text: [
+          "Posts with up to four photos, replies, likes, reposts, follows and mentions, with notifications, hashtags and search. It has a light and a dark theme, and a tab bar on phones.",
+          "It runs on my computer for now. Photos are saved in a local folder, which has to change before it can go online.",
+        ],
+      },
+      {
+        title: "A decision worth explaining",
+        text: [
+          "Skipping 20 posts and taking the next 10 goes wrong in a live feed: someone posts while you read, every row moves down, and you see the last one twice. Majlis remembers the last post you saw and asks for what comes after it.",
+          "One like per person is a rule of the database, not a check in the code. The person and the post together are the key, so two requests at the same moment cannot both count.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "fatoora",
+    home: true,
+    title: "Fatoora",
+    line: "Invoicing for Algerian auto-entrepreneurs, down to the centime.",
+    year: "2026",
+    stack: "Next.js, TypeScript, Prisma, PostgreSQL, Better Auth, GSAP",
+    cover: "/work/fatoora.webp",
+    alt: "The Fatoora dashboard, with six months of turnover drawn as stacks of invoices, the days left before the ANAE deadline and recent invoices",
+    color: "#13774f",
+    ink: "#ecfbf2",
+    steps: [
+      "Write a line, and the facture fills in beside it",
+      "Totals are counted in whole centimes",
+      "Issue it, and it gets a number and is locked",
+      "The month’s total is ready to declare",
+    ],
+    code: "https://github.com/Kingmouaad/Fatoora",
+    sections: [
+      {
+        title: "The problem",
+        text: [
+          "An auto-entrepreneur has to number every invoice, follow who has paid, and declare one figure each month. Doing that by hand invites a gap in the numbers or a wrong total.",
+        ],
+      },
+      {
+        title: "What I built",
+        text: [
+          "You add clients and write an invoice while the real French facture updates next to it. You issue it, mark it as paid or cancel it, and the month’s turnover adds itself up.",
+          "Payment for the Pro plan is a demo, and the tax rules come from the design I worked from. An accountant should check them before anyone relies on them.",
+        ],
+      },
+      {
+        title: "A decision worth explaining",
+        text: [
+          "Two requests at the same instant could both read “4 invoices this month” and both be allowed a fifth. So each change first locks that user’s row, and one user’s changes run one after the other. A test sends 12 requests at once to prove it.",
+          "When an invoice is issued, it keeps its own copy of the seller and client details. If the client moves next year, the old invoice still shows the old address.",
+        ],
+      },
+    ],
+  },
+  {
     // TODO: placeholder. Add a screenshot, a live link and the finished story.
     slug: "marfa3",
+    home: true,
     title: "Marfa3",
     line: "A book library, in progress.",
     year: "2026",
@@ -171,6 +257,46 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "cadence",
+    title: "Cadence",
+    line: "A dashboard that shows who signed up, who pays and who left.",
+    year: "2026",
+    stack: "Next.js, TypeScript, Prisma, PostgreSQL, Better Auth, GSAP",
+    cover: "/work/cadence.webp",
+    alt: "The Cadence overview, with daily signups drawn as a rhythm of bars above total users, monthly revenue and active users",
+    color: "#bfb0ff",
+    ink: "#1a1338",
+    steps: [
+      "Every visit and payment is one row",
+      "Pick a period, and the one before it comes along",
+      "Retention shows who came back each week",
+      "What you can change depends on your role",
+    ],
+    code: "https://github.com/Kingmouaad/Cadence",
+    sections: [
+      {
+        title: "The idea",
+        text: [
+          "A software company asks the same questions every week: how many people signed up, how much money comes in each month, which pages are popular, and who stopped using the product.",
+        ],
+      },
+      {
+        title: "What I built",
+        text: [
+          "Five screens of analytics, from the conversion funnel to weekly retention, plus workspaces, team roles, CSV export and an API with keys. The charts are SVG I drew myself, with no chart library.",
+          "It does not collect events from a real website. A new workspace can load generated sample data, which is labelled as sample data.",
+        ],
+      },
+      {
+        title: "A decision worth explaining",
+        text: [
+          "A price is never overwritten. Each subscription has a start and an end, so the question “what was the monthly revenue on 1 March?” still has a true answer.",
+          "“The last 7 days” depends on where you are, so periods are worked out in the workspace’s own timezone. Dashboards often go wrong there, so that part has the most tests.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "lumina",
     title: "Lumina",
     line: "A publishing site where anyone can write, comment and reply.",
@@ -186,7 +312,7 @@ export const projects: Project[] = [
       "Readers like it and comment",
       "The database only lets you change what is yours",
     ],
-    live: "https://lumina-zeta-livid.vercel.app",
+    live: "https://lumina.benmaltimouaad.com",
     code: "https://github.com/Kingmouaad/Lumina",
     sections: [
       {
@@ -223,7 +349,7 @@ export const projects: Project[] = [
       "Open a product and pick a colour",
       "The bag keeps the total right",
     ],
-    live: "https://luxe-nu-mocha.vercel.app",
+    live: "https://luxe.benmaltimouaad.com",
     code: "https://github.com/Kingmouaad/SHOPPING-CART",
     sections: [
       {
