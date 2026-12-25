@@ -4,7 +4,7 @@ export const me = {
   photo: "", // TODO: put a portrait in /public and write "/me.jpg". Until then a drawn figure is shown.
   role: "Future data engineer and machine learning engineer",
   intro:
-    "I am a university student who builds complete products around data: the database, the model, and the interface people use.",
+    "I am a university student and web developer in Algeria. I build complete products around data: the database, the model, and the interface people use.",
   status: "Looking for a job in data or machine learning. Also open to freelance projects.",
   about: [
     "I learn data and machine learning by shipping things that use them, then measuring whether they work.",

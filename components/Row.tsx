@@ -3,7 +3,7 @@ import OpenLink from "@/components/OpenLink";
 import Words from "@/components/Words";
 import type { Project } from "@/content";
 
-export default function Row({ project: p, note, className = "" }: { project: Project; note?: string; className?: string }) {
+export default function Row({ project: p, note, go = "See how it works", className = "" }: { project: Project; note?: string; go?: string; className?: string }) {
   return (
     <OpenLink href={`/work/${p.slug}`} color={p.color} ink={p.ink} className={`row project block ${className}`}>
       <span className="fill" />
@@ -14,7 +14,7 @@ export default function Row({ project: p, note, className = "" }: { project: Pro
         </div>
         <span className="slide order-last col-span-2 md:order-none md:col-span-1">
           {p.line}
-          <span className="go hidden font-sans text-base font-medium md:block">See how it works</span>
+          <span className="go hidden font-sans text-base font-medium md:block">{go}</span>
         </span>
         <Logo slug={p.slug} className="size-16 md:size-[5.5rem]" />
       </div>

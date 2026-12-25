@@ -8,7 +8,6 @@ const newsreader = Newsreader({ subsets: ["latin"], variable: "--font-newsreader
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://benmaltimouaad.com"),
-  alternates: { canonical: "./" }, // the www address shows the same pages; this names the main one
   title: { default: `${me.fullName}, ${me.role.toLowerCase()}`, template: `%s | ${me.fullName}` },
   description: me.intro,
 };

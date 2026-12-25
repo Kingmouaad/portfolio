@@ -9,15 +9,20 @@ import Row from "@/components/Row";
 import Skills from "@/components/Skills";
 import Words from "@/components/Words";
 import { me, projects } from "@/content";
+import { JsonLd, meta, personData, projectListData, site, websiteData } from "@/seo";
+
+export const metadata = meta({ title: `${me.fullName} | Web developer in Algeria, data and machine learning`, description: `${me.intro} Available for freelance work.`, path: "/" });
 
 export default function Home() {
   return (
     <>
+      <JsonLd data={[personData, websiteData, projectListData, { "@type": "ProfilePage", url: site, name: me.fullName, inLanguage: "en", mainEntity: { "@id": `${site}/#person` } }]} />
       <Nav />
       <main id="main">
         <section className="wrap grid items-end gap-x-[clamp(2rem,5vw,5rem)] gap-y-10 pt-4 pb-section md:min-h-[calc(100svh-5.5rem)] md:grid-cols-[1fr_minmax(17rem,29vw)] md:pb-16">
           <div>
-            <h1 className="text-name tracking-[-0.045em]" aria-label={me.fullName}>
+            <h1 className="text-name tracking-[-0.045em]">
+              <span className="sr-only">{me.fullName}</span>
               {me.fullName.split(" ").map((w) => (
                 <span key={w} aria-hidden="true" className="-mt-[0.14em] -mb-[0.18em] block overflow-hidden pt-[0.14em] pb-[0.18em]">
                   {[...w].map((l, i) => <span key={i} data-letter className="inline-block">{l}</span>)}

@@ -7,7 +7,7 @@ const COLS = 48;
 const ROWS = 60;
 
 // A portrait made of data points: every dot is one sample of the picture. With no photo yet, a figure is drawn instead.
-export default function Portrait() {
+export default function Portrait({ french = false }: { french?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -109,7 +109,7 @@ export default function Portrait() {
   return (
     <figure className="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] bg-red text-blush">
       <canvas ref={ref} className="absolute inset-0 size-full" role="img" aria-label={me.photo ? `Portrait of ${me.fullName}` : "Placeholder portrait"} />
-      {!me.photo && <figcaption className="absolute bottom-4 left-4 rounded-full bg-red px-3 py-1 font-sans text-sm">My photo goes here soon</figcaption>}
+      {!me.photo && <figcaption className="absolute bottom-4 left-4 rounded-full bg-red px-3 py-1 font-sans text-sm">{french ? "Ma photo arrive bientôt" : "My photo goes here soon"}</figcaption>}
     </figure>
   );
 }

@@ -10,7 +10,8 @@ import Scene from "@/components/Scene";
 import Table from "@/components/Table";
 import Tech from "@/components/Tech";
 import Words from "@/components/Words";
-import { projects } from "@/content";
+import { me, projects } from "@/content";
+import { JsonLd, meta, projectData } from "@/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -20,7 +21,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = projects.find((x) => x.slug === slug);
   if (!p) return {};
-  return { title: p.title, description: p.line, openGraph: p.cover ? { images: [p.cover] } : undefined };
+  return meta({
+    title: `${p.title}: ${p.line.split(/[,:.]/)[0]} | ${me.fullName}`,
+    description: `${p.line} Built by ${me.fullName} with ${p.stack}.`,
+    path: `/work/${p.slug}`,
+    image: p.cover ? p.slug : "home",
+  });
 }
 
 export default async function Case({ params }: Props) {
@@ -36,6 +42,7 @@ export default async function Case({ params }: Props) {
 
   return (
     <>
+      <JsonLd data={projectData(p)} />
       <main>
       <div style={colors} className="bg-(--c) text-(--i)">
         <Nav />

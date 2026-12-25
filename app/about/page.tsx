@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Contact from "@/components/Contact";
 import Nav from "@/components/Nav";
 import Portrait from "@/components/Portrait";
@@ -6,8 +5,9 @@ import Reveal from "@/components/Reveal";
 import Skills from "@/components/Skills";
 import Table from "@/components/Table";
 import { me } from "@/content";
+import { meta } from "@/seo";
 
-export const metadata: Metadata = { title: "About", description: me.about[0] };
+export const metadata = meta({ title: `About ${me.fullName}, web developer in Algeria`, description: `${me.about[0]} ${me.status}`, path: "/about" });
 
 export default function About() {
   const [first, ...rest] = me.about;
