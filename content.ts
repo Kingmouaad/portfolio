@@ -66,7 +66,7 @@ export const projects: Project[] = [
       "Vector search finds the closest stored answer",
       "The reply is that answer, never an invented one",
     ],
-    live: "https://ai-chatbot-inky-three.vercel.app",
+    live: "https://cafeteria.benmaltimouaad.com",
     code: "https://github.com/Kingmouaad/AI-chatbot",
     sections: [
       {
