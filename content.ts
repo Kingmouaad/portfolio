@@ -2,10 +2,10 @@
 export const me = {
   fullName: "Mouaad Benmalti",
   photo: "", // TODO: put a portrait in /public and write "/me.jpg". Until then a drawn figure is shown.
-  role: "Future data engineer and machine learning engineer",
+  role: "Software engineer and web developer, between data engineering and data science",
   intro:
-    "I am a university student and web developer in Algeria. I build complete products around data: the database, the model, and the interface people use.",
-  status: "Looking for a job in data or machine learning. Also open to freelance projects.",
+    "I am a university student in Mostaganem, Algeria. I build complete products around data: the database, the model, and the interface people use.",
+  status: "Looking for a job in software, data engineering or data science. Also open to freelance projects.",
   about: [
     "I learn data and machine learning by shipping things that use them, then measuring whether they work.",
     "My most relevant project is Cafeteria AI. I trained its intent classifier, tuned the confidence threshold on cross-validated predictions, and stored FAQ embeddings in Postgres for vector search.",

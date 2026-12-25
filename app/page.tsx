@@ -11,7 +11,7 @@ import Words from "@/components/Words";
 import { me, projects } from "@/content";
 import { JsonLd, meta, personData, projectListData, site, websiteData } from "@/seo";
 
-export const metadata = meta({ title: `${me.fullName} | Web developer in Algeria, data and machine learning`, description: `${me.intro} Available for freelance work.`, path: "/" });
+export const metadata = meta({ title: `${me.fullName} | Software engineer and web developer in Algeria`, description: `${me.role}. Based in Mostaganem, Algeria, and available for freelance work.`, path: "/" });
 
 export default function Home() {
   return (

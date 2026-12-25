@@ -27,9 +27,9 @@ export const personData = {
   alternateName: me.fullName.split(" ").reverse().join(" "),
   url: site,
   image: `${site}/og/home.jpg`,
-  jobTitle: "Web developer",
+  jobTitle: ["Software engineer", "Web developer", "Data engineer", "Data scientist"],
   description: me.intro,
-  address: { "@type": "PostalAddress", addressCountry: "DZ" },
+  address: { "@type": "PostalAddress", addressLocality: "Mostaganem", addressCountry: "DZ" },
   sameAs: [me.github, me.linkedin],
   knowsAbout: me.skills.flatMap(([, list]) => list.split(", ")),
 };

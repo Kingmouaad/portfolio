@@ -7,7 +7,7 @@ import Table from "@/components/Table";
 import { me } from "@/content";
 import { meta } from "@/seo";
 
-export const metadata = meta({ title: `About ${me.fullName}, web developer in Algeria`, description: `${me.about[0]} ${me.status}`, path: "/about" });
+export const metadata = meta({ title: `About ${me.fullName}, software engineer in Mostaganem`, description: `${me.about[0]} ${me.status}`, path: "/about" });
 
 export default function About() {
   const [first, ...rest] = me.about;

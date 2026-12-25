@@ -8,8 +8,8 @@ import Table from "@/components/Table";
 import { me, projects } from "@/content";
 import { JsonLd, meta, personData, site, websiteData } from "@/seo";
 
-const title = "Développeur web en Algérie | Mouaad Benmalti";
-const description = "Développeur web en Algérie, disponible en freelance : sites web, boutiques en ligne, applications de gestion, tableaux de bord et chatbots. Voir les projets en ligne.";
+const title = "Développeur web à Mostaganem, Algérie | Mouaad Benmalti";
+const description = "Ingénieur logiciel et développeur web à Mostaganem, disponible en freelance dans toute l’Algérie : sites web, applications de gestion, tableaux de bord et chatbots.";
 
 export const metadata = meta({ title, description, path: "/fr", image: "fr", french: true });
 
@@ -38,9 +38,9 @@ export default function French() {
       <main id="main">
         <section className="wrap grid items-end gap-x-[clamp(2rem,5vw,5rem)] gap-y-10 pt-4 pb-section md:grid-cols-[1fr_minmax(17rem,29vw)] md:pb-16">
           <div>
-            <h1 className="text-name tracking-[-0.045em] text-balance">Développeur web en Algérie</h1>
-            <p data-late className="mt-10 max-w-[34rem] text-title text-balance">Je m’appelle {me.fullName}. Je conçois des applications complètes, de la base de données à l’écran.</p>
-            <p data-late className="mt-4 max-w-[34rem] text-soft text-pretty">J’étudie à l’université et je me spécialise dans les données et l’apprentissage automatique. Je suis disponible pour des projets en freelance et je cherche un premier emploi dans la data.</p>
+            <h1 className="text-name tracking-[-0.045em] text-balance">Développeur web à Mostaganem</h1>
+            <p data-late className="mt-10 max-w-[34rem] text-title text-balance">Je m’appelle {me.fullName}. Ingénieur logiciel, je conçois des applications complètes, de la base de données à l’écran.</p>
+            <p data-late className="mt-4 max-w-[34rem] text-soft text-pretty">J’étudie à l’université et je travaille entre le développement logiciel, l’ingénierie des données et la data science. Je suis disponible en freelance à Mostaganem et à distance dans toute l’Algérie.</p>
             <div data-late className="mt-8 flex flex-wrap items-center gap-3">
               <a href="#contact" className="pill bg-ink text-paper hover:bg-red">Parler de votre projet</a>
               <Socials hover="hover:bg-ink hover:text-paper" />

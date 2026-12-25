@@ -8,7 +8,7 @@ const newsreader = Newsreader({ subsets: ["latin"], variable: "--font-newsreader
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://benmaltimouaad.com"),
-  title: { default: `${me.fullName}, ${me.role.toLowerCase()}`, template: `%s | ${me.fullName}` },
+  title: { default: me.fullName, template: `%s | ${me.fullName}` },
   description: me.intro,
 };
 
