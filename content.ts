@@ -250,7 +250,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    // TODO: add a live link and the finished story.
     slug: "marfa3",
     home: true,
     title: "Marfa3",
@@ -266,6 +265,7 @@ export const projects: Project[] = [
       "Your session is stored in PostgreSQL",
       "Put your books on the shelf",
     ],
+    live: "https://marfa3.benmaltimouaad.com",
     code: "https://github.com/Kingmouaad/Marfa3",
     shots: [
       { src: "/work/marfa3-book.webp", alt: "The page of Frankenstein in Marfa3, with its rating, the reader's own stars, buttons to read, shelve or download it, and a review", caption: "Run on my computer with the project's sample readers and public domain books." },
@@ -277,7 +277,7 @@ export const projects: Project[] = [
         title: "Where it is now",
         text: [
           "Readers can shelve a book, read it in the browser, download it and review it. Authors can publish their own. Accounts and sessions are stored in PostgreSQL through an authentication adapter written for Prisma 8.",
-          "It runs on my computer for now. The next step is to put it online.",
+          "The online version has twenty classic books, each with a scan of an old edition. Publishing is closed there, because nobody checks the files people upload.",
         ],
       },
     ],
