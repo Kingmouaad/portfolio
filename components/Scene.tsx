@@ -96,7 +96,7 @@ function Marfa() {
       </div>
       <div className="shelf abs inset-x-0 bottom-[3em] h-[14em]">
         <div className="abs inset-x-0 bottom-0 flex items-end justify-center gap-[0.35em]">
-          {spines.map(([w, h]) => <i key={w} className="book block rounded-t-[0.3em] border-[0.14em] border-b-0 border-dashed border-blush" style={{ width: `${w}em`, height: `${h}em` }} />)}
+          {spines.map(([w, h]) => <i key={w} className="book block rounded-t-[0.3em] bg-blush" style={{ width: `${w}em`, height: `${h}em` }} />)}
         </div>
         <i className="plank abs inset-x-[1em] -bottom-[0.3em] h-[0.3em] rounded-full bg-blush" />
       </div>
@@ -109,9 +109,10 @@ const marfa: Build = (tl) => {
     .addLabel("s2").from(".plank", { scaleX: 0, duration: 0.6, ease: "expo.out" }).from(".book", { y: "-16em", opacity: 0, rotation: 8, duration: 0.8, ease: "bounce.out", stagger: 0.12 }).to({}, { duration: 1 });
 };
 
-/* ---------- Lumina: write, publish, react, protected ---------- */
 const heart = "M12 21S3 14.6 3 8.6A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 9 1.6C21 14.6 12 21 12 21z";
-const Heart = () => <svg viewBox="0 0 24 24" className="heart inline-block size-[1.5em]" fill="#c2412e" aria-hidden="true"><path d={heart} /></svg>;
+
+/* ---------- Lumina: write, publish, react, protected ---------- */
+const Sun = () => <svg viewBox="0 0 24 24" className="heart inline-block size-[1.7em]" fill="#ffb700" stroke="#11110f" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" /><path d="M12 1.8v2.7M12 19.5v2.7M1.8 12h2.7M19.5 12h2.7M4.8 4.8l1.9 1.9M17.3 17.3l1.9 1.9M4.8 19.2l1.9-1.9M17.3 6.7l1.9-1.9" /></svg>;
 function Lumina() {
   return (
     <>
@@ -120,11 +121,11 @@ function Lumina() {
         <div className="p-[1.4em] font-serif">
           <b className="ttl block text-[1.7em] leading-[1.1] font-medium">{"The Alchemy of Algerian Gastronomy".split(" ").map((w, i) => <span key={i}><span className="tw inline-block">{w}</span> </span>)}</b>
           <div className="mt-[1em] grid gap-[0.7em]"><div className="bar" /><div className="bar w-[70%]" /></div>
-          <div className="meta mt-[1.1em] flex items-center justify-between font-sans"><span className="rounded-full bg-[#c5d6a0] px-[0.9em] py-[0.25em] text-[#1d290f]">Published</span><Heart /></div>
+          <div className="meta mt-[1.1em] flex items-center justify-between font-sans"><span className="rounded-full bg-[#ffb700] px-[0.9em] py-[0.25em] text-[#11110f]">Published</span><Sun /></div>
         </div>
       </div>
-      <div className="c1 abs left-0 top-[17.4em] w-[17em] rounded-[0.8em] rounded-bl-[0.2em] bg-[#1d290f] px-[1.1em] py-[0.8em] text-[#eaf2d8]">Now I want couscous.</div>
-      <div className="c2 abs right-0 top-[21em] w-[16em] rounded-[0.8em] rounded-br-[0.2em] bg-white px-[1.1em] py-[0.8em] text-[#1d290f]"><span className="ctext">My grandmother’s recipe!</span><i className="ring abs -inset-[0.3em] rounded-[1em] border-[0.16em] border-[#c2412e]" /></div>
+      <div className="c1 abs left-0 top-[17.4em] w-[17em] rounded-[0.8em] rounded-bl-[0.2em] bg-[#11110f] px-[1.1em] py-[0.8em] text-[#ffffff]">Now I want couscous.</div>
+      <div className="c2 abs right-0 top-[21em] w-[16em] rounded-[0.8em] rounded-br-[0.2em] bg-white px-[1.1em] py-[0.8em] text-[#11110f]"><span className="ctext">My grandmother’s recipe!</span><i className="ring abs -inset-[0.3em] rounded-[1em] border-[0.16em] border-[#c2412e]" /></div>
       <div className="deny abs right-0 top-[17.3em] rounded-full bg-[#c2412e] px-[1.1em] py-[0.5em] text-white">Someone else tries to edit: refused</div>
     </>
   );

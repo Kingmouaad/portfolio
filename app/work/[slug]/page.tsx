@@ -7,6 +7,7 @@ import Nav from "@/components/Nav";
 import Reveal from "@/components/Reveal";
 import Row from "@/components/Row";
 import Scene from "@/components/Scene";
+import Shots from "@/components/Shots";
 import Table from "@/components/Table";
 import Tech from "@/components/Tech";
 import Words from "@/components/Words";
@@ -37,8 +38,16 @@ export default async function Case({ params }: Props) {
   const next = projects[(i + 1) % projects.length];
 
   const colors = { "--c": p.color, "--i": p.ink } as React.CSSProperties;
-  const row = "mt-[clamp(3.5rem,6vw,5.5rem)] grid gap-x-16 gap-y-4 md:grid-cols-[4fr_8fr]";
+  const gap = "mt-[clamp(3.5rem,6vw,5.5rem)]";
+  const row = `${gap} grid gap-x-16 gap-y-4 md:grid-cols-[4fr_8fr]`;
   const pill = "pill hover:bg-(--i) hover:text-(--c)";
+
+  const section = (s: (typeof p.sections)[number]) => (
+    <section key={s.title} className={row}>
+      <h2 className="text-title">{s.title}</h2>
+      <div className="grid max-w-[40rem] gap-4">{s.text.map((t) => <p key={t}>{t}</p>)}</div>
+    </section>
+  );
 
   return (
     <>
@@ -75,18 +84,17 @@ export default async function Case({ params }: Props) {
           </section>
         )}
 
-        {p.sections.map((s) => (
-          <section key={s.title} className={row}>
-            <h2 className="text-title">{s.title}</h2>
-            <div className="grid max-w-[40rem] gap-4">{s.text.map((t) => <p key={t}>{t}</p>)}</div>
-          </section>
-        ))}
+        {p.sections.slice(0, 1).map(section)}
 
-        {[p.cover && { src: p.cover, alt: p.alt }, p.extra].map((s) => s && (
-          <div key={s.src} style={colors} className="mt-[clamp(3.5rem,6vw,5.5rem)] rounded-[2rem] bg-(--c) p-[clamp(0.9rem,5vw,5rem)]">
-            <Image className="h-auto w-full rounded-xl" src={s.src} alt={s.alt} width={1400} height={875} />
+        {p.cover && (
+          <div style={colors} className={`${gap} rounded-[2rem] bg-(--c) p-[clamp(0.9rem,5vw,5rem)]`}>
+            <Image className="h-auto w-full rounded-xl" src={p.cover} alt={p.alt} width={1600} height={1000} />
           </div>
-        ))}
+        )}
+
+        {p.sections.slice(1, 2).map(section)}
+        {p.shots && <div style={colors} className={gap}><Shots shots={p.shots} flip={i % 2 === 1} /></div>}
+        {p.sections.slice(2).map(section)}
       </div>
       </main>
       <Row project={next} note="Next project" className="next" />

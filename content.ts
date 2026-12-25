@@ -30,6 +30,8 @@ export const me = {
   github: "https://github.com/Kingmouaad",
 };
 
+export type Shot = { src: string; alt: string; caption?: string; phone?: boolean };
+
 export type Project = {
   slug: string; // its logo is public/logos/<slug>.svg
   home?: boolean; // also listed on the home page; every project is on /projects
@@ -37,7 +39,7 @@ export type Project = {
   line: string;
   year: string;
   stack: string;
-  cover: string; // screenshot; empty: hidden
+  cover: string; // screenshot, 1600 x 1000; empty: hidden
   alt: string;
   color: string; // the colour this project owns, and the text colour on top of it
   ink: string;
@@ -47,7 +49,7 @@ export type Project = {
   code: string;
   sections: { title: string; text: string[] }[];
   results?: { what: string; before: string; after: string }[];
-  extra?: { src: string; alt: string };
+  shots?: Shot[]; // more screens, in reading order. Wide ones are 1600 x 1000, phone ones 780 x 1688.
 };
 
 export const projects: Project[] = [
@@ -59,7 +61,7 @@ export const projects: Project[] = [
     year: "2026",
     stack: "Next.js, FastAPI, scikit-learn, pgvector",
     cover: "/work/cafeteria-chat.webp",
-    alt: "A Cafeteria AI chat answering questions about the menu, halal food and payment",
+    alt: "A Cafeteria AI chat answering four questions: Thursday's closing time, halal food, takeaway and where the cafeteria is",
     color: "#f0b431",
     ink: "#241a04",
     steps: [
@@ -71,6 +73,10 @@ export const projects: Project[] = [
     ],
     live: "https://cafeteria.benmaltimouaad.com",
     code: "https://github.com/Kingmouaad/AI-chatbot",
+    shots: [
+      { src: "/work/cafeteria-menu.webp", alt: "The chat listing Monday's menu with prices in dinars, explaining the meal credit rule, and declining to say who won the World Cup", caption: "The menu comes from the database. A question outside the cafeteria gets no invented answer." },
+      { src: "/work/cafeteria-phone.webp", phone: true, alt: "The chat on a phone, answering about vegan food and Sunday's hours, then declining to write an essay" },
+    ],
     sections: [
       {
         title: "The problem",
@@ -108,7 +114,7 @@ export const projects: Project[] = [
     year: "2026",
     stack: "Electron, React, TypeScript, pdf.js, SQLite",
     cover: "/work/pdf-reader.webp",
-    alt: "The reader with a word popup open over a page, saved words underlined and Arabic translations in the margin",
+    alt: "A page of a data structures textbook with a popup explaining the word representation in its sentence, other saved words underlined, and Arabic translations in the margin",
     color: "#1d4a45",
     ink: "#e6f0ec",
     steps: [
@@ -120,6 +126,10 @@ export const projects: Project[] = [
     live: "https://github.com/Kingmouaad/pdf-helper/releases/latest",
     liveLabel: "Download for Windows",
     code: "https://github.com/Kingmouaad/pdf-helper",
+    shots: [
+      { src: "/work/pdf-library.webp", alt: "The library, with the book to continue at page 16 and a review card that hides one word of a sentence from that book", caption: "The daily review asks for the word inside the sentence where you met it." },
+      { src: "/work/pdf-vocabulary.webp", alt: "The reader with the vocabulary panel open, listing four saved words with their Arabic translations beside the page they came from", caption: "Saved words stay in a local database and can be exported to PDF or CSV." },
+    ],
     sections: [
       {
         title: "The problem",
@@ -148,7 +158,6 @@ export const projects: Project[] = [
       { what: "Five quick zooms in a 673-page book", before: "727 ms", after: "290 ms" },
       { what: "Startup JavaScript bundle", before: "2,401 KB", after: "722 KB" },
     ],
-    extra: { src: "/work/pdf-library.webp", alt: "The library screen with recent books and today's review" },
   },
   {
     slug: "majlis",
@@ -158,7 +167,7 @@ export const projects: Project[] = [
     year: "2026",
     stack: "Next.js, TypeScript, Prisma, PostgreSQL, Better Auth, GSAP",
     cover: "/work/majlis.webp",
-    alt: "The Majlis home feed, with posts in the middle, and trending hashtags and people to follow at the side",
+    alt: "The Majlis home feed: recent speakers seated in an arc, a post with a picture of arches at sunrise, trending hashtags and people to follow",
     color: "#f0553a",
     ink: "#1f0d08",
     steps: [
@@ -169,6 +178,11 @@ export const projects: Project[] = [
     ],
     live: "https://majlis.benmaltimouaad.com",
     code: "https://github.com/Kingmouaad/MAJLIS-Community",
+    shots: [
+      { src: "/work/majlis-discussion.webp", alt: "A post asking how to stay focused in prayer, in the dark theme, with replies nested under the first answer", caption: "Replies are kept to two levels, so a long discussion stays readable. This is the dark theme." },
+      { src: "/work/majlis-phone.webp", phone: true, alt: "A post on a phone, with its picture, likes, comments and reposts, the first replies and the reply bar" },
+      { src: "/work/majlis-profile.webp", alt: "A calligrapher's profile in Majlis, with a post showing a golden Arabic letter nun on dark green" },
+    ],
     sections: [
       {
         title: "The idea",
@@ -200,7 +214,7 @@ export const projects: Project[] = [
     year: "2026",
     stack: "Next.js, TypeScript, Prisma, PostgreSQL, Better Auth, GSAP",
     cover: "/work/fatoora.webp",
-    alt: "The Fatoora dashboard, with six months of turnover drawn as stacks of invoices, the days left before the ANAE deadline and recent invoices",
+    alt: "The Fatoora dashboard, with six months of turnover drawn as stacks of invoices, the days left before the ANAE deadline and the amount waiting for payment",
     color: "#13774f",
     ink: "#ecfbf2",
     steps: [
@@ -211,6 +225,11 @@ export const projects: Project[] = [
     ],
     live: "https://fatoora.benmaltimouaad.com",
     code: "https://github.com/Kingmouaad/Fatoora",
+    shots: [
+      { src: "/work/fatoora-editor.webp", alt: "The invoice editor: three lines typed on the left, and the finished French facture with its total beside them", caption: "The facture on the right updates while you type." },
+      { src: "/work/fatoora-phone.webp", phone: true, alt: "A paid invoice on a phone, with a green stamp reading payée and the total including stamp duty" },
+      { src: "/work/fatoora-declaration.webp", alt: "The monthly declaration, with one turnover figure to copy and the four invoices it adds up", caption: "One figure to declare, and the invoices behind it. All names and amounts here are examples." },
+    ],
     sections: [
       {
         title: "The problem",
@@ -235,28 +254,34 @@ export const projects: Project[] = [
     ],
   },
   {
-    // TODO: placeholder. Add a screenshot, a live link and the finished story.
+    // TODO: add a live link and the finished story.
     slug: "marfa3",
     home: true,
     title: "Marfa3",
-    line: "A book library, in progress.",
+    line: "A library where readers shelve, read and review books.",
     year: "2026",
     stack: "Next.js, TypeScript, Prisma, PostgreSQL, Better Auth",
-    cover: "",
-    alt: "",
+    cover: "/work/marfa3.webp",
+    alt: "The Marfa3 home page: a search field above a row of coloured book covers standing on a wooden quay over waves",
     color: "#8a2d22",
     ink: "#f9e8e0",
     steps: [
       "Create an account",
       "Your session is stored in PostgreSQL",
-      "Next to build: the shelves",
+      "Put your books on the shelf",
     ],
     code: "https://github.com/Kingmouaad/Marfa3",
+    shots: [
+      { src: "/work/marfa3-book.webp", alt: "The page of Frankenstein in Marfa3, with its rating, the reader's own stars, buttons to read, shelve or download it, and a review", caption: "Run on my computer with the project's sample readers and public domain books." },
+      { src: "/work/marfa3-phone.webp", phone: true, alt: "The shelf of finished books on a phone, with four covers standing on wooden shelves" },
+      { src: "/work/marfa3-year.webp", alt: "A reader's year in books: four finished, an average rating of 4.2, favourite categories and a chart of the ratings given" },
+    ],
     sections: [
       {
         title: "Where it is now",
         text: [
-          "The foundation comes first: sign up, sign in, sessions and a dashboard, stored in PostgreSQL through an authentication adapter written for Prisma 8. The library itself is the next step.",
+          "Readers can shelve a book, read it in the browser, download it and review it. Authors can publish their own. Accounts and sessions are stored in PostgreSQL through an authentication adapter written for Prisma 8.",
+          "It runs on my computer for now. The next step is to put it online.",
         ],
       },
     ],
@@ -279,6 +304,11 @@ export const projects: Project[] = [
     ],
     live: "https://cadence.benmaltimouaad.com",
     code: "https://github.com/Kingmouaad/Cadence",
+    shots: [
+      { src: "/work/cadence-analytics.webp", alt: "Cadence analytics: a conversion funnel, a ring chart of devices, a weekly retention table and sessions by country", caption: "Each row of the retention table is one week of signups, and how many of them came back." },
+      { src: "/work/cadence-phone.webp", phone: true, alt: "The Cadence overview on a phone, with the signup tempo, the average week and thirty days of bars" },
+      { src: "/work/cadence-revenue.webp", alt: "The revenue screen in the light theme, with recurring revenue, churn, a twelve-month growth chart and revenue by plan" },
+    ],
     sections: [
       {
         title: "The idea",
@@ -305,36 +335,42 @@ export const projects: Project[] = [
   {
     slug: "lumina",
     title: "Lumina",
-    line: "A publishing site where anyone can write, comment and reply.",
+    line: "A magazine that anyone can write for, in English or Arabic.",
     year: "2026",
-    stack: "React, TypeScript, Supabase, Tailwind CSS",
+    stack: "Next.js, TypeScript, Prisma, PostgreSQL, Better Auth, Zod, Tailwind CSS",
     cover: "/work/lumina.webp",
-    alt: "The Lumina home page with a featured story about Algerian food",
-    color: "#c5d6a0",
-    ink: "#1d290f",
+    alt: "The Lumina home page: a very large headline about Algerian food above a photo of couscous",
+    color: "#ffb700",
+    ink: "#11110f",
     steps: [
       "Write a story",
       "Publish it for everyone to read",
       "Readers like it and comment",
-      "The database only lets you change what is yours",
+      "Nobody else can change what is yours",
     ],
     live: "https://lumina.benmaltimouaad.com",
     code: "https://github.com/Kingmouaad/Lumina",
+    shots: [
+      { src: "/work/lumina-topics.webp", alt: "The five topics of Lumina in giant white letters on black, with Food chosen and a photo of couscous beside it", caption: "Point at a topic and its photo opens. The page itself is black and white, so the photos bring the colour." },
+      { src: "/work/lumina-phone.webp", phone: true, alt: "The Lumina home page on a phone, with a large headline and a photo of couscous" },
+      { src: "/work/lumina-night.webp", alt: "A story about night prayer, with its title in large white letters over a mosque at sunset" },
+    ],
     sections: [
       {
         title: "The idea",
-        text: ["A calm place to publish thoughts and stories, with the social parts of a blog but none of the noise."],
+        text: ["In Latin, lumina means lights, and also windows. I wanted a calm place for stories from Algeria and nearby, where the title and the photo do the work and nothing blinks for attention."],
       },
       {
         title: "What I built",
         text: [
-          "Accounts, a writing page, a personal dashboard, categories, search, comments and likes, with loading skeletons while stories arrive.",
+          "A writing page that saves drafts by itself, a preview, photos, five topics, search, likes, comments, writer pages and a dashboard. Arabic stories read from right to left, with their own typeface.",
         ],
       },
       {
         title: "A decision worth explaining",
         text: [
-          "There is no server of my own: the browser talks directly to Supabase. The public key is visible to everyone, so security lives in the database, where row level policies let people change only their own likes and comments.",
+          "In the first version, the browser talked directly to the database. It worked, but every rule had to live in the database, far from the code that needed it. I rebuilt it with a server that checks who is asking before each change, and with photos in private storage that only the server can reach.",
+          "I also threw away a design. Each topic had its own bright colour, and the colours fought with the photos. Now there is one colour, and it only ever means light.",
         ],
       },
     ],
@@ -357,6 +393,11 @@ export const projects: Project[] = [
     ],
     live: "https://luxe.benmaltimouaad.com",
     code: "https://github.com/Kingmouaad/SHOPPING-CART",
+    shots: [
+      { src: "/work/luxe-product.webp", alt: "A Luxe product page for white and red sneakers, with four photos, a price, colours and sizes" },
+      { src: "/work/luxe-phone.webp", phone: true, alt: "The same sneakers on a phone, with the photo gallery above the name and price" },
+      { src: "/work/luxe-bag.webp", alt: "The Luxe bag with sneakers, a shirt and sunglasses, and an order summary beside them", caption: "Products come from the public DummyJSON catalogue. The checkout is a demo." },
+    ],
     sections: [
       {
         title: "The idea",

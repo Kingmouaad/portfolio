@@ -18,8 +18,9 @@ const lines: Record<string, string> = {
   "pdf-vocabulary-reader": "Un lecteur de PDF pour Windows qui transforme un livre technique en vocabulaire à retenir.",
   majlis: "Un réseau social calme : les messages dans l’ordre, sans algorithme.",
   fatoora: "La facturation des auto-entrepreneurs algériens, au centime près.",
+  marfa3: "Une bibliothèque où l’on range, lit et commente ses livres.",
   cadence: "Un tableau de bord qui montre qui s’inscrit, qui paie et qui part.",
-  lumina: "Un site de publication où chacun peut écrire, commenter et répondre.",
+  lumina: "Un magazine où chacun peut écrire, en anglais ou en arabe.",
   luxe: "Une boutique de mode en ligne, sobre comme un magazine.",
 };
 
@@ -38,7 +39,7 @@ export default function French() {
       <main id="main">
         <section className="wrap grid items-end gap-x-[clamp(2rem,5vw,5rem)] gap-y-10 pt-4 pb-section md:grid-cols-[1fr_minmax(17rem,29vw)] md:pb-16">
           <div>
-            <h1 className="text-name tracking-[-0.045em] text-balance">Développeur web à Mostaganem</h1>
+            <h1 className="text-[length:min(var(--text-name),16.5vw)] leading-[0.88] tracking-[-0.045em] text-balance">Développeur web à Mostaganem</h1>
             <p data-late className="mt-10 max-w-[34rem] text-title text-balance">Je m’appelle {me.fullName}. Ingénieur logiciel, je conçois des applications complètes, de la base de données à l’écran.</p>
             <p data-late className="mt-4 max-w-[34rem] text-soft text-pretty">J’étudie à l’université et je travaille entre le développement logiciel, l’ingénierie des données et la data science. Je suis disponible en freelance à Mostaganem et à distance dans toute l’Algérie. Mon nom s’écrit aussi Benmalti Mouaad ou Mouad Benmalti, et <span lang="ar" dir="rtl" className="whitespace-nowrap">{me.arabicName}</span> en arabe.</p>
             <div data-late className="mt-8 flex flex-wrap items-center gap-3">
