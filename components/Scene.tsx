@@ -137,47 +137,42 @@ const lumina: Build = (tl) => {
     .to({}, { duration: 0.9 }).addLabel("s3").to(".c1", { opacity: 0, x: "-2em", duration: 0.3 }).from(".ring", { opacity: 0, scale: 1.2, duration: 0.4 }).from(".deny", pop).to(".c2", { x: "0.4em", duration: 0.07, yoyo: true, repeat: 5 }, "<").to({}, { duration: 1.4 });
 };
 
-/* ---------- Luxe: browse, filter, product, bag ---------- */
-const items = {
-  dress: "M18 6l2 9-7 26h22l-7-26 2-9-6 4z",
-  watch: "M18 14l2-9h8l2 9M18 34l2 9h8l2-9M24 13a11 11 0 1 0 0 22 11 11 0 0 0 0-22zM24 18v6l4 2",
-  bag: "M9 18h30l3 23H6zM16 22v-6a8 8 0 0 1 16 0v6",
-  shoe: "M6 17v16h36c0-7-7-8-13-11l-7-8c-3 5-10 6-16 3z",
-  glasses: "M5 21h38M9 21a7 7 0 1 0 13 0M26 21a7 7 0 1 0 13 0",
-  shirt: "M17 8l-11 7 4 9 5-3v21h18V21l5 3 4-9-11-7c-2 4-12 4-14 0z",
-};
-const Item = ({ d, className = "" }: { d: string; className?: string }) => <svg viewBox="0 0 48 48" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true"><path d={d} /></svg>;
-function Luxe() {
+/* ---------- PLATE: eight strips, one opens, five orders for one coat ---------- */
+const cloth = ["#3e3d3c", "#2f4266", "#e1d3c1", "#b57e45", "#23324c", "#6c3f26", "#111111", "#f4f3f3"];
+const coat = "M19 4l-9 5-4 24 5 1 2-10v21h22V24l2 10 5-1-4-24-9-5-5 8zM24 12v33M20 21h.1M20 28h.1M28 21h.1M28 28h.1";
+const buyers = ["Lina", "Omar", "Sara", "Yanis", "Nour"];
+function Plate() {
   return (
     <>
-      <div className="tabs abs inset-x-0 top-0 flex justify-center gap-[0.7em]">
-        {["All", "Dresses", "Bags", "Watches"].map((t) => <span key={t} className="tab rounded-full border border-[#efebe455] px-[1em] py-[0.35em]">{t}{t === "Bags" && <b className="pick abs -inset-px grid place-items-center rounded-full bg-[#efebe4] font-medium text-[#1b1d21]">Bags</b>}</span>)}
+      <div className="strips abs inset-0 flex h-[22em] overflow-hidden rounded-[0.6em]">
+        {cloth.map((c, i) => (
+          <div key={c} className={`strip${i} st overflow-hidden`} style={{ background: c, color: i === 2 || i === 3 || i === 7 ? "#111" : "#fff", flex: "1 1 0" }}>
+            <b className={`abs left-[0.5em] top-[0.3em] text-[1.7em] font-medium ${i ? "other" : ""}`}>{i + 1}</b>
+          </div>
+        ))}
       </div>
-      <div className="grid-l abs inset-x-0 top-[4em] grid grid-cols-3 gap-[0.8em]">
-        {Object.entries(items).map(([k, d]) => <div key={k} className={`tile grid h-[9.4em] place-items-center rounded-[0.6em] bg-[#efebe4] text-[#1b1d21] ${k === "bag" ? "keep" : "drop"}`}><Item d={d} className="size-[5.5em]" /></div>)}
+      <svg viewBox="0 0 48 48" className="coat abs left-[4em] top-[4em] size-[14em] text-white" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true"><path d={coat} /></svg>
+      <div className="sizes abs left-[4.6em] top-[18.6em] flex gap-[0.5em] text-white">
+        {["46", "48", "50", "52"].map((s) => <span key={s} className="border border-white/60 px-[0.8em] py-[0.25em]">{s}{s === "48" && <b className="pick abs -inset-px grid place-items-center bg-white font-medium text-[#111]">48</b>}</span>)}
       </div>
-      <div className="prod abs inset-x-[4em] top-[3.6em] grid h-[19em] place-items-center rounded-[0.8em] bg-[#efebe4] pb-[3em] text-[#1b1d21]">
-        <Item d={items.bag} className="big size-[11em]" />
-        <div className="abs bottom-[1.4em] flex gap-[0.7em]">{["#1b1d21", "#a5532f", "#6b7a55"].map((c) => <i key={c} className="sw block size-[1.8em] rounded-full" style={{ background: c }} />)}</div>
+      <div className="left abs inset-x-0 top-0 flex items-center justify-between rounded-[0.6em] bg-[#3e3d3c] px-[1.6em] py-[1.2em] text-white">
+        <span className="text-[1.3em]">Coats left</span><span className="text-[2.6em] font-medium leading-none"><span className="one">1</span><b className="zero abs right-0 font-medium">0</b></span>
       </div>
-      <div className="cart abs card inset-x-[2em] top-[4em] p-[1.8em]">
-        <b className="text-[1.6em] font-medium">Your bag</b>
-        <div className="mt-[1.2em] flex items-center gap-[1.2em]"><span className="ci grid size-[6em] place-items-center rounded-[0.5em] bg-[#efebe4] text-[#a5532f]"><Item d={items.bag} className="size-[4em]" /></span><span className="flex-1">Leather bag<br /><span className="opacity-60">Tan</span></span><span className="qty rounded-full border border-[#1a232933] px-[1em] py-[0.3em]"><span className="num">2</span></span></div>
-        <div className="mt-[1.4em] flex justify-between border-t border-[#1a232922] pt-[1.2em] text-[1.3em]"><span>Total</span><b className="font-medium">$<span className="sum">240.00</span></b></div>
+      <div className="abs inset-x-0 top-[7em] grid gap-[0.6em]">
+        {buyers.map((n, i) => (
+          <div key={n} className={`buyer flex justify-between rounded-[0.5em] bg-[#f3e9da] px-[1.4em] py-[0.65em] text-[#111] ${i === 2 ? "win" : "lose"}`}>
+            <span>{n}</span><span><span className="ask">Place order</span><b className={`res abs right-0 whitespace-nowrap font-medium ${i === 2 ? "text-[#13663f]" : "text-[#a33a25]"}`}>{i === 2 ? "It is yours" : "Sold out"}</b></span>
+          </div>
+        ))}
       </div>
     </>
   );
 }
-const luxe: Build = (tl, q) => {
-  const n = { v: 1 };
-  const show = () => {
-    q(".num")[0].textContent = String(Math.round(n.v));
-    q(".sum")[0].textContent = (n.v * 120).toFixed(2);
-  };
-  tl.addLabel("s0").from(".tab", { ...rise, stagger: 0.07 }).from(".tile", { ...pop, stagger: 0.09 }, "-=0.3")
-    .to({}, { duration: 0.9 }).addLabel("s1").from(".pick", { opacity: 0, scale: 0.7, duration: 0.3 }).to(".drop", { scale: 0.7, opacity: 0, duration: 0.4, stagger: 0.05 })
-    .to({}, { duration: 0.9 }).addLabel("s2").to(".grid-l, .tabs", { opacity: 0, duration: 0.3 }).from(".prod", { scale: 0.4, x: "9em", y: "-4em", opacity: 0, duration: 0.7, ease: "expo.out" }, "<").from(".sw", { ...pop, stagger: 0.1 }).to(".sw:nth-child(2)", { scale: 1.35, duration: 0.3 }, "+=0.4").to(".big", { color: "#a5532f", duration: 0.4 }, "<")
-    .to({}, { duration: 0.9 }).addLabel("s3").to(".prod", { scale: 0.25, y: "2em", opacity: 0, duration: 0.5, ease: "power2.in" }).from(".cart", rise).from(".ci", pop).fromTo(n, { v: 1 }, { v: 2, duration: 0.8, ease: "steps(1)", onUpdate: show, onStart: show }).to(".qty", { scale: 1.15, duration: 0.15, yoyo: true, repeat: 1 }).to({}, { duration: 1.4 });
+const plate: Build = (tl) => {
+  tl.addLabel("s0").from(".st", { yPercent: 100, duration: 0.7, ease: "expo.out", stagger: 0.07 })
+    .to({}, { duration: 0.9 }).addLabel("s1").to(".other", { opacity: 0, duration: 0.25 }).to(".strip0", { flexGrow: 14, duration: 0.9, ease: "expo.inOut" }).from(".coat", { opacity: 0, x: "-2em", duration: 0.5 }, "-=0.3").from(".sizes > span", { ...rise, stagger: 0.07 }).from(".pick", { opacity: 0, scale: 0.7, duration: 0.3 }, "+=0.3")
+    .to({}, { duration: 0.9 }).addLabel("s2").to(".strips, .coat, .sizes", { opacity: 0, duration: 0.35 }).from(".left", rise).from(".buyer", { x: "4em", opacity: 0, duration: 0.45, ease: "power3.out", stagger: 0.05 })
+    .to({}, { duration: 0.9 }).addLabel("s3").to(".buyer", { scale: 0.97, duration: 0.1, yoyo: true, repeat: 1 }).to(".ask, .one", { opacity: 0, duration: 0.15 }).from(".res, .zero", { opacity: 0, duration: 0.2 }).to(".lose", { opacity: 0.45, duration: 0.4 }).to(".win", { scale: 1.05, duration: 0.4, ease: "back.out(2)" }, "<").to({}, { duration: 1.6 });
 };
 
 /* ---------- Majlis: write, publish, like at once, roll back ---------- */
@@ -325,7 +320,7 @@ const scenes: Record<string, [() => React.ReactNode, Build]> = {
   fatoora: [Fatoora, fatoora],
   cadence: [Cadence, cadence],
   lumina: [Lumina, lumina],
-  luxe: [Luxe, luxe],
+  plate: [Plate, plate],
 };
 
 // The walkthrough of one app. The captions follow the animation and also work as buttons to jump to a step.

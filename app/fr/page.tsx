@@ -21,11 +21,11 @@ const lines: Record<string, string> = {
   marfa3: "Une bibliothèque où l’on range, lit et commente ses livres.",
   cadence: "Un tableau de bord qui montre qui s’inscrit, qui paie et qui part.",
   lumina: "Un magazine où chacun peut écrire, en anglais ou en arabe.",
-  luxe: "Une boutique de mode en ligne, sobre comme un magazine.",
+  plate: "Une boutique de mode avec huit pièces numérotées, et pas une de plus.",
 };
 
 const services: [string, string][] = [
-  ["Sites web et boutiques en ligne", "Des sites rapides, lisibles sur téléphone comme sur ordinateur, à l’image de Luxe et de Lumina."],
+  ["Sites web et boutiques en ligne", "Des sites rapides, lisibles sur téléphone comme sur ordinateur, à l’image de PLATE et de Lumina."],
   ["Applications de gestion", "Factures, clients, paiements, comptes utilisateurs. Fatoora, par exemple, suit le chiffre d’affaires à déclarer chaque mois à l’ANAE."],
   ["Tableaux de bord", "Vos ventes et vos inscriptions en graphiques clairs, à partir de votre base de données. C’est le sujet de Cadence."],
   ["Chatbots et intelligence artificielle", "Un assistant qui répond aux questions fréquentes avec vos propres réponses, sans rien inventer, comme Cafeteria AI."],
