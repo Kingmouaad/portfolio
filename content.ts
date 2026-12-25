@@ -24,7 +24,7 @@ export const me = {
     ["Desktop and testing", "Electron, Vitest, GitHub Actions"],
   ],
   otherSkills: "C, Java, HTML, CSS, JavaScript, React Router, pandas, NumPy, Matplotlib",
-  email: "kjhfu80@gmail.com",
+  email: "contact@benmaltimouaad.com",
   linkedin: "https://www.linkedin.com/in/mouaad-benmalti-885ba6322/",
   cv: "", // TODO: put the file in /public and write "/cv.pdf"
   github: "https://github.com/Kingmouaad",
