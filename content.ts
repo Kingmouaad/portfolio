@@ -1,8 +1,9 @@
 // Everything you will want to edit lives here. Empty strings are hidden on the site.
 export const me = {
   fullName: "Mouaad Benmalti",
-  // Other ways people write it, so a search for any of them can find this site. TODO: add the Arabic spelling.
-  otherNames: ["Benmalti Mouaad", "Mouad Benmalti", "Benmalti Mouad", "Mouaad Ben Malti", "Moad Benmalti", "Muaad Benmalti", "Kingmouaad"],
+  // Other ways people write it, so a search for any of them can find this site.
+  arabicName: "معاد بن مالطي",
+  otherNames: ["معاد بن مالطي", "Benmalti Mouaad", "Mouad Benmalti", "Benmalti Mouad", "Mouaad Ben Malti", "Moad Benmalti", "Muaad Benmalti", "Kingmouaad"],
   photo: "", // TODO: put a portrait in /public and write "/me.jpg". Until then a drawn figure is shown.
   role: "Software engineer and web developer, between data engineering and data science",
   intro:
@@ -24,7 +25,7 @@ export const me = {
   ],
   otherSkills: "C, Java, HTML, CSS, JavaScript, React Router, pandas, NumPy, Matplotlib",
   email: "kjhfu80@gmail.com",
-  linkedin: "https://www.linkedin.com/in/benmalti-mouaad-885ba6322/",
+  linkedin: "https://www.linkedin.com/in/mouaad-benmalti-885ba6322/",
   cv: "", // TODO: put the file in /public and write "/cv.pdf"
   github: "https://github.com/Kingmouaad",
 };

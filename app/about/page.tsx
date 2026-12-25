@@ -21,7 +21,7 @@ export default function About() {
           <div>
             <h1 className="text-display">{first}</h1>
             <div className="mt-8 grid max-w-[36rem] gap-5 text-soft">{rest.map((t) => <p key={t}>{t}</p>)}
-              <p>My name is {me.fullName}. You may also see it written Benmalti Mouaad, Mouad Benmalti or Mouaad Ben Malti, and on GitHub I am Kingmouaad.</p>
+              <p>My name is {me.fullName} (<span lang="ar" dir="rtl" className="whitespace-nowrap">{me.arabicName}</span>). You may also see it written Benmalti Mouaad, Mouad Benmalti or Mouaad Ben Malti, and on GitHub I am Kingmouaad.</p>
             </div>
             <h2 className="mt-14 mb-5 text-title">Experience</h2>
             <Table rows={me.experience} />
