@@ -54,7 +54,7 @@ shots: [
 | The picture for link previews, 1200 x 630 | `public/og/<slug>.jpg` |
 | A French sentence (optional) | `lines` in `app/fr/page.tsx`. Without it, the French page skips the project |
 
-The `slug` is the name in the address: `luxe` gives `/work/luxe`. Add `home: true` to list the project on the home page.
+The `slug` is the name in the address: `plate` gives `/work/plate`. Add `home: true` to list the project on the home page.
 
 If you change a `cover`, make a new preview picture too. The old one still shows the old screen, and nothing will warn you.
 
@@ -202,7 +202,7 @@ The code inside runs only if the visitor has *not* asked for less motion. In `Sc
 Before each one, write down what you expect. Then compare.
 
 1. **Easy: change a colour.** Give one project a new `color` and `ink`. *Start:* `content.ts`. *It works when* the text is still easy to read: check that the contrast is at least 4.5 to 1. In how many places did the colour change?
-2. **Easy: add a screenshot.** Add one more wide screen to Luxe. *Start:* `public/work`, then `shots`. *It works when* the Network tab of your browser shows it loading only after you scroll.
+2. **Easy: add a screenshot.** Add one more wide screen to PLATE. *Start:* `public/work`, then `shots`. *It works when* the Network tab of your browser shows it loading only after you scroll.
 3. **Medium: catch a missing file.** Make the build fail if an image named in `content.ts` does not exist. *Start:* a small script next to `postbuild.mjs`. *Hint:* `existsSync`. *It works when* a wrong name stops `npm run build` with a clear message.
 4. **Medium: when was it updated?** Give each project a date and put it in the sitemap. *Start:* the `Project` type, then `app/sitemap.ts`. *Hint:* the field is called `lastModified`. *It works when* `out/sitemap.xml` shows the dates. Why is "the date of the build" a bad answer?
 5. **Hard: one project in French.** Make `/fr/work/fatoora`. *Start:* `app/work/[slug]/page.tsx` and `meta()`. *Think first:* where does the French text live, so that nothing is copied? *It works when* both pages point to each other with `hreflang`.
