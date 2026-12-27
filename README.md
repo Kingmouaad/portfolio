@@ -2,7 +2,7 @@
 
 **Live: [benmaltimouaad.com](https://benmaltimouaad.com)**
 
-My portfolio: eight projects, each with a short film and real screenshots. It is in English, with a home page in French.
+My portfolio: nine projects, each with a short film and real screenshots. It is in English, with a home page in French.
 
 - **Built with** Next.js 16, React 19, TypeScript, Tailwind CSS 4 and GSAP
 - **Hosted** on Cloudflare as plain files. No server, no database
