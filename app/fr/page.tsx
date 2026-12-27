@@ -37,17 +37,18 @@ export default function French() {
       <JsonLd data={[personData, websiteData, { "@type": "ProfilePage", url: `${site}/fr`, name: title, inLanguage: "fr", mainEntity: { "@id": `${site}/#person` } }]} />
       <Nav french />
       <main id="main">
-        <section className="wrap grid items-end gap-x-[clamp(2rem,5vw,5rem)] gap-y-10 pt-4 pb-section md:grid-cols-[1fr_minmax(17rem,29vw)] md:pb-16">
+        <section className="wrap grid items-start gap-x-[clamp(2rem,5vw,5rem)] gap-y-10 pt-4 pb-section md:grid-cols-[1fr_minmax(17rem,29vw)] md:pb-16">
           <div>
             <h1 className="text-[length:min(var(--text-name),16.5vw)] leading-[0.88] tracking-[-0.045em] text-balance">Développeur web à Mostaganem</h1>
             <p data-late className="mt-10 max-w-[34rem] text-title text-balance">Je m’appelle {me.fullName}. Ingénieur logiciel, je conçois des applications complètes, de la base de données à l’écran.</p>
             <p data-late className="mt-4 max-w-[34rem] text-soft text-pretty">J’étudie à l’université et je travaille entre le développement logiciel, l’ingénierie des données et la data science. Je suis disponible en freelance à Mostaganem et à distance dans toute l’Algérie. Mon nom s’écrit aussi Benmalti Mouaad ou Mouad Benmalti, et <span lang="ar" dir="rtl" className="whitespace-nowrap">{me.arabicName}</span> en arabe.</p>
             <div data-late className="mt-8 flex flex-wrap items-center gap-3">
               <a href="#contact" className="pill bg-ink text-paper hover:bg-red">Parler de votre projet</a>
+              <a href={me.cv} download className="pill hover:bg-ink hover:text-paper">Mon CV (en anglais)</a>
               <Socials hover="hover:bg-ink hover:text-paper" />
             </div>
           </div>
-          <Portrait french />
+          <Portrait />
         </section>
 
         <section className="wrap pb-section">

@@ -1,0 +1,59 @@
+<!doctype html>
+<!-- Source of public/Mouaad-Benmalti-CV.pdf. After editing, print it again:
+     chrome --headless --no-pdf-header-footer --print-to-pdf=<full path>/public/Mouaad-Benmalti-CV.pdf <full path>/brand/cv.html -->
+<html lang="en"><meta charset="utf-8"><title>Mouaad Benmalti - CV</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm; }
+  body { font: 10.3pt/1.38 Calibri, Arial, sans-serif; color: #111; margin: 0; }
+  h1 { font-size: 22pt; margin: 0; }
+  h2 { font-size: 11pt; text-transform: uppercase; letter-spacing: .05em; border-bottom: 1px solid #111; margin: 11px 0 5px; }
+  h3 { font-size: 10.6pt; margin: 6px 0 1px; }
+  h3 span { font-weight: normal; color: #444; }
+  p { margin: 2px 0; }
+  ul { margin: 2px 0; padding-left: 16px; }
+  a { color: inherit; text-decoration: none; }
+</style>
+<h1>Mouaad Benmalti</h1>
+<p>Computer science engineering student, data science track</p>
+<p>Mostaganem, Algeria · +213 549 62 37 32 · <a href="mailto:contact@benmaltimouaad.com">contact@benmaltimouaad.com</a></p>
+<p><a href="https://benmaltimouaad.com">benmaltimouaad.com</a> · <a href="https://github.com/Kingmouaad">github.com/Kingmouaad</a> · <a href="https://www.linkedin.com/in/mouaad-benmalti-885ba6322/">linkedin.com/in/mouaad-benmalti-885ba6322</a></p>
+
+<h2>Summary</h2>
+<p>I build complete products around data: the database, the model and the interface people use. Looking for a job or internship in software, data engineering or data science.</p>
+
+<h2>Education</h2>
+<h3>Computer science engineering, Data Science <span>· third year, in progress</span></h3>
+<p>Years 1 and 2: fundamentals of computer science. From year 3: data science.</p>
+
+<h2>Skills</h2>
+<p><b>Data:</b> PostgreSQL, pgvector, SQLite, SQLAlchemy, Prisma, pandas, NumPy, Matplotlib</p>
+<p><b>Machine learning:</b> Python, scikit-learn, text classification, vector search</p>
+<p><b>Backend:</b> FastAPI, Node.js, Supabase, Better Auth, Zod</p>
+<p><b>Frontend:</b> TypeScript, JavaScript, React, Next.js, Tailwind CSS, HTML, CSS</p>
+<p><b>Other:</b> C, Java, Electron, Vitest, GitHub Actions</p>
+
+<h2>Projects</h2>
+<h3>Cafeteria AI <span>· Next.js, FastAPI, scikit-learn, pgvector · <a href="https://cafeteria.benmaltimouaad.com">cafeteria.benmaltimouaad.com</a></span></h3>
+<ul>
+  <li>Built a campus assistant that answers from stored data with no LLM: rules, then an intent classifier, then vector search.</li>
+  <li>Trained a TF-IDF and logistic regression classifier on 126 labelled examples across five intents.</li>
+  <li>Used cross-validated scores to lower a confidence threshold that was discarding about half of the correct predictions.</li>
+</ul>
+<h3>PDF Vocabulary Reader <span>· Electron, React, TypeScript, SQLite · <a href="https://github.com/Kingmouaad/pdf-helper">github.com/Kingmouaad/pdf-helper</a></span></h3>
+<ul>
+  <li>Built a Windows reader that explains words in context and brings saved words back in a daily review.</li>
+  <li>Cut opening 2,000 saved words from 1,518 ms to 138 ms, and the startup JavaScript from 2,401 KB to 722 KB.</li>
+</ul>
+<h3>Fatoora <span>· Next.js, Prisma, PostgreSQL, Better Auth · <a href="https://fatoora.benmaltimouaad.com">fatoora.benmaltimouaad.com</a></span></h3>
+<ul>
+  <li>Built invoicing for Algerian auto-entrepreneurs, with totals in whole centimes and invoices locked once issued.</li>
+  <li>Used row locks so simultaneous requests cannot pass the plan limit, proven by a test that sends 12 at once.</li>
+</ul>
+<h3>PLATE <span>· Next.js, TypeScript, Prisma, PostgreSQL · <a href="https://plate.benmaltimouaad.com">plate.benmaltimouaad.com</a></span></h3>
+<ul>
+  <li>Built an online shop demo where the stock check and change happen in one database step, so the last item cannot sell twice.</li>
+</ul>
+
+<h2>Languages</h2>
+<p>Arabic, French, English</p>
+</html>

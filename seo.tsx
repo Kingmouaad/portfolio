@@ -26,7 +26,7 @@ export const personData = {
   name: me.fullName,
   alternateName: me.otherNames,
   url: site,
-  image: `${site}/og/home.jpg`,
+  image: `${site}${me.photo}`,
   jobTitle: ["Software engineer", "Web developer", "Data engineer", "Data scientist"],
   description: me.intro,
   address: { "@type": "PostalAddress", addressLocality: "Mostaganem", addressCountry: "DZ" },

@@ -19,7 +19,7 @@ export default function Home() {
       <JsonLd data={[personData, websiteData, projectListData, { "@type": "ProfilePage", url: site, name: me.fullName, inLanguage: "en", mainEntity: { "@id": `${site}/#person` } }]} />
       <Nav />
       <main id="main">
-        <section className="wrap grid items-end gap-x-[clamp(2rem,5vw,5rem)] gap-y-10 pt-4 pb-section md:min-h-[calc(100svh-5.5rem)] md:grid-cols-[1fr_minmax(17rem,29vw)] md:pb-16">
+        <section className="wrap grid items-start gap-x-[clamp(2rem,5vw,5rem)] gap-y-10 pt-4 pb-section md:min-h-[calc(100svh-5.5rem)] md:grid-cols-[1fr_minmax(17rem,29vw)] md:pb-16">
           <div>
             <h1 className="text-name tracking-[-0.045em]">
               <span className="sr-only">{me.fullName}</span>
@@ -33,6 +33,7 @@ export default function Home() {
             <p data-late className="mt-4 max-w-[34rem] text-soft text-pretty">{me.intro}</p>
             <div data-late className="mt-8 flex flex-wrap items-center gap-3">
               <a href="#work" className="pill bg-ink text-paper hover:bg-red">See my work</a>
+              <a href={me.cv} download className="pill hover:bg-ink hover:text-paper">Download CV</a>
               <Socials hover="hover:bg-ink hover:text-paper" />
             </div>
           </div>

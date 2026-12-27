@@ -12,7 +12,7 @@ export default function Nav({ french = false }: { french?: boolean }) {
         <Link href="/projects" className={item}>{french ? "Projets" : "Projects"}</Link>
         <Link href="/about" className={item}>{french ? "À propos" : "About"}</Link>
         <a href="#contact" className={item}>Contact</a>
-        {me.cv && <a href={me.cv} className={item}>CV</a>}
+        {me.cv && <a href={me.cv} download className={item}>CV</a>}
         <Link href={french ? "/" : "/fr"} hrefLang={french ? "en" : "fr"} lang={french ? "en" : "fr"} aria-label={french ? "English version" : "Version française"} className={item}>{french ? "EN" : "FR"}</Link>
       </nav>
     </header>

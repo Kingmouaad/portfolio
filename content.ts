@@ -14,8 +14,7 @@ export const me = {
     "My most relevant project is Cafeteria AI. I trained its intent classifier, tuned the confidence threshold on cross-validated predictions, and stored FAQ embeddings in Postgres for vector search.",
     "I also build the software around the data, in TypeScript and React. That means I can take an idea from a table in a database to something a person can open and use.",
   ],
-  // TODO: add your university, degree and years, e.g. ["2024 to now", "Computer science, University of ..."]
-  experience: [["Now", "University student"]] as [string, string][],
+  experience: [["Now", "Third year of computer science engineering, data science track"]] as [string, string][],
   skills: [
     ["Data", "PostgreSQL, pgvector, SQLite, SQLAlchemy, Prisma"],
     ["Machine learning", "Python, scikit-learn, Text classification, Vector search"],
@@ -26,7 +25,7 @@ export const me = {
   otherSkills: "C, Java, HTML, CSS, JavaScript, React Router, pandas, NumPy, Matplotlib",
   email: "contact@benmaltimouaad.com",
   linkedin: "https://www.linkedin.com/in/mouaad-benmalti-885ba6322/",
-  cv: "", // TODO: put the file in /public and write "/cv.pdf"
+  cv: "/Mouaad-Benmalti-CV.pdf", // source: brand/cv.html
   github: "https://github.com/Kingmouaad",
 };
 
