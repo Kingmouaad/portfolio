@@ -12,6 +12,7 @@ const films: Record<string, number[]> = {
   cadence: [0, 4.5, 9, 13, 19],
   lumina: [0, 5, 9, 13, 19],
   plate: [0, 4.7, 9, 13.6, 17.4],
+  prism: [0, 4.4, 8.6, 13, 19.6],
 };
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 

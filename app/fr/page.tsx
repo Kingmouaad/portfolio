@@ -17,6 +17,7 @@ const lines: Record<string, string> = {
   "cafeteria-ai": "Un assistant pour la cafétéria du campus, qui répond à partir de vraies données.",
   "pdf-vocabulary-reader": "Un lecteur de PDF pour Windows qui transforme un livre technique en vocabulaire à retenir.",
   majlis: "Un réseau social calme : les messages dans l’ordre, sans algorithme.",
+  prism: "Un chat IA qui découpe une question en quatre points de vue, puis les réunit.",
   fatoora: "La facturation des auto-entrepreneurs algériens, au centime près.",
   marfa3: "Une bibliothèque où l’on range, lit et commente ses livres.",
   cadence: "Un tableau de bord qui montre qui s’inscrit, qui paie et qui part.",

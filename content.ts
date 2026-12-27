@@ -202,8 +202,52 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "fatoora",
+    slug: "prism",
     home: true,
+    title: "PRISM",
+    line: "An AI chat that splits one question into four minds, then brings them back together.",
+    year: "2026",
+    stack: "Next.js, TypeScript, Tailwind, GSAP, Prisma, PostgreSQL, Better Auth, OpenRouter",
+    cover: "/work/prism.webp",
+    alt: "PRISM with one question split into four columns of answers: Skeptic, Builder, Poet and Teacher, each in its own colour",
+    color: "#14131c",
+    ink: "#f3f0e8",
+    steps: [
+      "Ask a question once",
+      "It splits into four ways of thinking",
+      "They answer side by side, and disagree",
+      "Converge turns them into one answer",
+    ],
+    live: "https://prism.benmaltimouaad.com",
+    code: "https://github.com/Kingmouaad/Prism",
+    shots: [
+      { src: "/work/prism-converge.webp", alt: "The converged answer: four coloured lines meet above one card that says where the lenses agree and what to do", caption: "Converge says where they agree, settles where they differ and recommends one thing." },
+      { src: "/work/prism-phone.webp", phone: true, alt: "The same question on a phone, with the four lenses to swipe between" },
+      { src: "/work/prism-map.webp", alt: "The constellation view: the question as a star with its five answers connected to it", caption: "A conversation is a tree, so you can fork any answer and see the whole map." },
+    ],
+    sections: [
+      {
+        title: "The problem",
+        text: ["A chatbot gives one confident answer. For a real decision you want to hear the objection, the plan and another angle before you choose."],
+      },
+      {
+        title: "What I built",
+        text: [
+          "You ask once and four lenses answer at the same time, each with its own instructions. Then one more call reads all four and merges them.",
+          "You can also write your own lens, attach a PDF or code file, tell it about yourself, and share one question as a public page. Accounts have a daily limit. Paid plans are shown, but payments are not built.",
+        ],
+      },
+      {
+        title: "A decision worth explaining",
+        text: [
+          "The server takes an answer from your daily quota before it calls the model, in one update that only succeeds while you are under the limit. Four requests arriving together with two answers left let exactly two through, and a failed answer is given back.",
+          "Messages are stored as a tree, not a list. That one choice is what makes forking, answering again and the constellation possible.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "fatoora",
     title: "Fatoora",
     line: "Invoicing for Algerian auto-entrepreneurs, down to the centime.",
     year: "2026",
