@@ -47,7 +47,7 @@ export default function French() {
               <Socials hover="hover:bg-ink hover:text-paper" />
             </div>
           </div>
-          <Portrait />
+          <Portrait french />
         </section>
 
         <section className="wrap pb-section">

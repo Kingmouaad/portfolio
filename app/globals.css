@@ -108,3 +108,9 @@
   html { scroll-behavior: auto; }
   .row *, .tech *, .more *, .drawer * { transition: none !important; animation: none !important; }
 }
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+  }
+}
