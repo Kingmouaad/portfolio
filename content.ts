@@ -4,7 +4,7 @@ export const me = {
   // Other ways people write it, so a search for any of them can find this site.
   arabicName: "معاد بن مالطي",
   otherNames: ["معاد بن مالطي", "Benmalti Mouaad", "Mouad Benmalti", "Benmalti Mouad", "Mouaad Ben Malti", "Moad Benmalti", "Muaad Benmalti", "Kingmouaad"],
-  photo: "", // TODO: put a portrait in /public and write "/me.jpg". Until then a drawn figure is shown.
+  photo: "/me.jpg",
   role: "Software engineer and web developer, between data engineering and data science",
   intro:
     "I am a university student in Mostaganem, Algeria. I build complete products around data: the database, the model, and the interface people use.",
