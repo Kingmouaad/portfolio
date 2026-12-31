@@ -6,6 +6,7 @@
     "dev": "next dev",
     "build": "next build && node postbuild.mjs",
     "start": "wrangler dev",
+    "test": "node --test \"worker/*.test.ts\"",
     "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {

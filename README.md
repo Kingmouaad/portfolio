@@ -2,15 +2,15 @@
 
 **Live: [benmaltimouaad.com](https://benmaltimouaad.com)**
 
-My portfolio: nine projects, each with a short film and real screenshots. It is in English, with a home page in French.
+My portfolio: nine projects, each with a short film and real screenshots, and four services with a contact form. It is in English. The home page and the service pages are also in French.
 
 - **Built with** Next.js 16, React 19, TypeScript, Tailwind CSS 4 and GSAP
-- **Hosted** on Cloudflare as plain files. No server, no database
+- **Hosted** on Cloudflare as plain files. One small function sends the contact form. No database
 - **Cared for:** keyboard use, reduced motion, search engines, small images
 
 The rest of this README is a lesson. It explains how the site works and, more important, why. Every path is a real file you can open.
 
-**Contents:** [Run it](#1-run-build-publish) · [Add a project](#2-add-a-project-or-a-screenshot) · [Tools](#3-the-tools-and-why) · [Folders](#4-folders) · [One page, traced](#5-one-page-from-text-to-html) · [Search engines](#6-how-search-engines-read-it) · [Images](#7-images-and-speed) · [Motion and accessibility](#8-motion-and-accessibility) · [Decisions](#9-four-decisions) · [Practise](#10-practise) · [Can you explain it?](#11-can-you-explain-it)
+**Contents:** [Run it](#1-run-build-publish) · [Add a project](#2-add-a-project-or-a-screenshot) · [Tools](#3-the-tools-and-why) · [Folders](#4-folders) · [One page, traced](#5-one-page-from-text-to-html) · [Search engines](#6-how-search-engines-read-it) · [Images](#7-images-and-speed) · [Motion and accessibility](#8-motion-and-accessibility) · [Decisions](#9-five-decisions) · [Practise](#10-practise) · [Can you explain it?](#11-can-you-explain-it)
 
 ## 1. Run, build, publish
 
@@ -24,7 +24,14 @@ npm run deploy   # build, then publish to benmaltimouaad.com
 
 The last two use **Wrangler**, Cloudflare's command-line tool. It is not in `package.json`, so install it once with `npm install -g wrangler`. To publish, you also need `wrangler login`.
 
-Before you publish, run `npx tsc --noEmit`. It checks the types and writes nothing.
+Before you publish, run `npx tsc --noEmit`. It checks the types and writes nothing. Run `npm test` too: it checks the contact form.
+
+**The contact form needs one secret**, the address that receives the messages. This repository is public, so the address is not in it:
+
+- On your computer, write `INBOX=test@example.com` in a file named `.dev.vars`. With `npm start`, no email leaves: the terminal shows what would be sent.
+- On Cloudflare, run `npx wrangler secret put INBOX` once. The address must be a verified destination in Cloudflare Email Routing.
+
+Stop `npm start` before you build. On Windows it holds the `out` folder, and the build then fails with `EBUSY`.
 
 ## 2. Add a project or a screenshot
 
@@ -74,7 +81,7 @@ If you change a `cover`, make a new preview picture too. The old one still shows
 `next.config.ts` has one important line: `output: "export"`. This is a **static export**: every page is made once, on my computer, during the build. Cloudflare then only hands out files.
 
 - **What it gives:** pages come from a location near the visitor, there is no server to pay for or repair, and very little to attack.
-- **What it costs:** nothing can change between two builds. To fix one letter, I build and publish again. There is no contact form that saves a message, and Next.js cannot resize images on demand (`images: { unoptimized: true }`), so I prepare the sizes myself.
+- **What it costs:** nothing can change between two builds. To fix one letter, I build and publish again. A file also cannot receive a message, so the contact form needs a little code (see [Decisions](#9-five-decisions)). And Next.js cannot resize images on demand (`images: { unoptimized: true }`), so I prepare the sizes myself.
 - **When a server is better:** when pages depend on who is looking, or when data changes every hour. Fatoora needs one: each person sees their own invoices.
 
 Ask first: *does this page look the same for everyone, until I change it?* If yes, a file is enough.
@@ -83,17 +90,20 @@ Ask first: *does this page look the same for everyone, until I change it?* If ye
 
 ```text
 content.ts             all text, links, colours and projects
+services.ts            the services I offer, in English and French
 seo.tsx                what search engines and link previews read
 app/                   the addresses. page.tsx in a folder is a page
   layout.tsx           around every page: fonts, language, "Skip to content"
   globals.css          colours, sizes, shared styles
-  work/[slug]/page.tsx one file that makes all eight project pages
-  fr/page.tsx          the French page
+  work/[slug]/page.tsx one file that makes all nine project pages
+  services/            all services, and [slug]/ is one page for each; fr/services/ is the French copy
+  fr/page.tsx          the French home page
   sitemap.ts, robots.ts
 components/            the pieces: Nav, Row, Scene, Shots, Drawer, Skills…
 public/                files copied as they are: work/, og/, logos/, tech/
 postbuild.mjs          repairs some file names after a build on Windows
-wrangler.jsonc         Cloudflare: which folder, which domains
+worker/index.ts        the only code on a server: checks the contact form and emails it
+wrangler.jsonc         Cloudflare: which folder, which domains, what the worker may use
 ```
 
 The rule behind it: **things that change for the same reason stay together.** A new sentence touches `content.ts`, not five components.
@@ -131,9 +141,11 @@ A search engine does not see a design. It reads text and labels.
 | **Link preview** (Open Graph) | The card you see when you share a link in a chat | `openGraph` in `meta()`, pictures in `public/og` |
 | **Sitemap** | A list of all the pages, so none is missed | `app/sitemap.ts` |
 | **robots.txt** | Says that everything may be read, and where the sitemap is | `app/robots.ts` |
-| **JSON-LD** | Facts for machines: this is a person, this is their job, these are their profiles | `personData`, `projectData` in `seo.tsx` |
+| **JSON-LD** | Facts for machines: this is a person, this is their job, these are their profiles | `personData`, `projectData`, `serviceData` in `seo.tsx` |
 
-**The French page** is not a translation of the whole site. Only the home page exists in both languages, so only those two pages point to each other with `hreflang`. This label means "the same page, in another language". The other pages do not claim a French version, because there is none.
+**The service pages** exist because a search engine ranks pages, not whole sites. Someone who types "custom web app developer" needs one page about exactly that, so each service in `services.ts` has its own title, its own questions and links to projects that prove it. Four pages with something to say are better than forty that repeat each other: Google can treat those as spam.
+
+**The French pages** are not a translation of the whole site. Only the home page and the service pages exist in both languages, so only those point to each other with `hreflang`. The link must go both ways, or Google ignores it. This label means "the same page, in another language". The other pages do not claim a French version, because there is none.
 
 **The name.** An Arabic name can be written many ways in Latin letters. `me.otherNames` in `content.ts` lists the other spellings, and they go into the JSON-LD as `alternateName`. The about page also says a few of them in a normal sentence, for people and not only for machines.
 
@@ -187,7 +199,7 @@ The code inside runs only if the visitor has *not* asked for less motion. In `Sc
 - On `/projects`, folders cover each other. `uncover()` in `Drawer.tsx` brings back a covered folder when you Tab to it. Otherwise you would be on a link you cannot see.
 - Each screenshot on a project page has real `alt` text. On `/projects` the same covers have `alt=""`, because the title is right next to them and hearing both would be noise.
 
-## 9. Four decisions
+## 9. Five decisions
 
 **One file for the content**
 *Problem:* text and links change often. *Options:* write them in the components, use a CMS (a website for editing content), or use one typed file. *Choice:* `content.ts`. *Cost:* only someone who can edit code can change a word. *The CMS is better when* people who do not code must publish.
@@ -201,6 +213,20 @@ The code inside runs only if the visitor has *not* asked for less motion. In `Sc
 **A small script instead of another tool**
 *Problem:* on Windows, the export writes some page data under names that the browser does not ask for, so links fail. *Options:* build on Linux, wait for a fix, or rename the files. *Choice:* `postbuild.mjs`, about 20 lines. *Cost:* it depends on how Next.js names files today, so check it after an upgrade. *Building on Linux is better when* a team publishes from one shared machine.
 
+**A contact form without a form company**
+*Problem:* receive messages on a site made of files. *Options:* only an email link, a form service, or a small function. *Choice:* `worker/index.ts`, one function on Cloudflare, which already hosts the site and can send email to my own verified address for free. *Cost:* I must stop bad input and robots myself. *A form service is better when* you need file uploads, a team inbox or a list of old messages.
+
+Read `worker/index.ts` slowly, because it shows the most important rule of web security: **never trust what the browser sends.** The page already checks the fields, but that is only to help people. Anyone can send a request without opening the page, so the server checks everything again:
+
+| Danger | What stops it |
+| --- | --- |
+| Another website posts to my form | The `Origin` header must be my own site |
+| Someone adds `Bcc:` with a line break, and uses my form to send spam | Line breaks are removed from the name, and an email address cannot contain one |
+| A robot fills in every field | A hidden field, `website`. A person never sees it. If it is filled in, nothing is sent |
+| One person sends 100 messages | Four in a minute for each IP address, then the answer is `429` |
+
+**The service films** follow the same idea as the project films: pictures made with an image model, then moved with canvas code, 12 pictures a second, like stop motion. The last picture runs into the first, so they repeat without a jump. `Film.tsx` loads a film only when it is near the screen, stops it when it leaves, and does not start it for someone who asked for less motion.
+
 ## 10. Practise
 
 Before each one, write down what you expect. Then compare.
@@ -210,7 +236,7 @@ Before each one, write down what you expect. Then compare.
 3. **Medium: catch a missing file.** Make the build fail if an image named in `content.ts` does not exist. *Start:* a small script next to `postbuild.mjs`. *Hint:* `existsSync`. *It works when* a wrong name stops `npm run build` with a clear message.
 4. **Medium: when was it updated?** Give each project a date and put it in the sitemap. *Start:* the `Project` type, then `app/sitemap.ts`. *Hint:* the field is called `lastModified`. *It works when* `out/sitemap.xml` shows the dates. Why is "the date of the build" a bad answer?
 5. **Hard: one project in French.** Make `/fr/work/fatoora`. *Start:* `app/work/[slug]/page.tsx` and `meta()`. *Think first:* where does the French text live, so that nothing is copied? *It works when* both pages point to each other with `hreflang`.
-6. **Hard: a contact form.** The site has no server. Who receives the message? *Start:* write three options with their costs, then look at `wrangler.jsonc`. *It works when* a message arrives, and a robot that sends 100 of them is stopped.
+6. **Hard: one more field.** Add an optional "When do you need it?" to the contact form. *Start:* write the test first in `worker/index.test.ts`, and watch it fail. Then change `worker/index.ts`, and the page last. *It works when* the answer is in the email, a text of 5,000 letters is refused, and an empty answer is fine.
 
 ## 11. Can you explain it?
 

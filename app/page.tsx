@@ -6,12 +6,13 @@ import Nav from "@/components/Nav";
 import Portrait from "@/components/Portrait";
 import Reveal from "@/components/Reveal";
 import Row from "@/components/Row";
+import ServiceTiles from "@/components/ServiceTiles";
 import Skills from "@/components/Skills";
 import Words from "@/components/Words";
 import { me, projects } from "@/content";
-import { JsonLd, meta, personData, projectListData, site, websiteData } from "@/seo";
+import { homes, JsonLd, meta, personData, projectListData, site, websiteData } from "@/seo";
 
-export const metadata = meta({ title: `${me.fullName} | Software engineer and web developer in Algeria`, description: `${me.role}. Based in Mostaganem, Algeria, and available for freelance work.`, path: "/" });
+export const metadata = meta({ title: `${me.fullName} | Freelance Web Developer & Software Engineer`, description: "Freelance web developer and software engineer in Algeria, working remotely worldwide. Websites, online shops, web apps, dashboards and AI chatbots.", path: "/", languages: homes });
 
 export default function Home() {
   return (
@@ -48,6 +49,13 @@ export default function Home() {
               <span className="flex">{projects.filter((p) => !p.home).map((p) => <Logo key={p.slug} slug={p.slug} className="size-12" />)}</span>
             </Link>
           </div>
+        </section>
+
+        <section id="services" className="wrap scroll-mt-6 pt-section">
+          <h2 className="text-display">What I can build for you</h2>
+          <p className="mt-4 mb-10 max-w-[36rem] text-soft text-pretty">I am a freelance web developer in Mostaganem, Algeria, and I work remotely with people anywhere in the world.</p>
+          <ServiceTiles />
+          <Link href="/services" className="pill mt-10 bg-ink text-paper hover:bg-red">See all services</Link>
         </section>
 
         <section className="wrap py-section">

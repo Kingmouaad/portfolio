@@ -78,6 +78,22 @@
   .folder { position: sticky; top: calc(var(--tabs) - 1px); height: calc(min(100svh, var(--most)) - var(--tabs)); }
 }
 
+/* Services: a film's edges fade into the page, because both have the same colour. */
+.film { mask-image: linear-gradient(to right, transparent, #000 9% 91%, transparent), linear-gradient(to bottom, transparent, #000 9% 91%, transparent); mask-composite: intersect; }
+.tile img { transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.tile .arrow { transition: background-color 0.3s, color 0.3s, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@media (hover: hover) {
+  .tile:hover img { transform: scale(1.05); }
+  .tile:hover .arrow { background: var(--i); color: var(--c); transform: translateX(0.3rem); }
+}
+
+/* The form was sent: a paper plane leaves. */
+@keyframes trail { from { stroke-dashoffset: 1; } }
+@keyframes plane { from { transform: translate(-5rem, 2.5rem) rotate(14deg); opacity: 0; } }
+.letter { overflow: visible; }
+.letter-trail { stroke-dasharray: 1; animation: trail 1s ease-out; }
+.letter-plane { animation: plane 1s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
 /* Shared by the case page and the opening animation, which measures it to know where to land. */
 .case-hero { display: grid; gap: 2.5rem clamp(2rem, 5vw, 6rem); align-items: start; padding-block: clamp(1rem, 5svh, 4rem) 4rem; }
 @media (min-width: 64rem) {
@@ -106,5 +122,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .row *, .tech *, .more *, .drawer * { transition: none !important; animation: none !important; }
+  .row *, .tech *, .more *, .drawer *, .tile *, .letter * { transition: none !important; animation: none !important; }
 }
