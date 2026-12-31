@@ -103,6 +103,7 @@ components/            the pieces: Nav, Row, Scene, Shots, Drawer, Skills…
 public/                files copied as they are: work/, og/, logos/, tech/
 postbuild.mjs          repairs some file names after a build on Windows
 worker/index.ts        the only code on a server: checks the contact form and emails it
+worker/www.ts          sends www.benmaltimouaad.com to the address without www (wrangler.www.jsonc)
 wrangler.jsonc         Cloudflare: which folder, which domains, what the worker may use
 ```
 

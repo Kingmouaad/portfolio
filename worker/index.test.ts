@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import worker from "./index.ts";
+import www from "./www.ts";
 
 const good = { name: "Sara", email: "sara@example.com", need: "Website", message: "I need a site for my bakery." };
 
@@ -38,3 +39,8 @@ test("robots, other sites and floods send nothing", async () => {
   assert.equal((await post({ ...good, message: "x".repeat(50_000) })).status, 413);
 });
 test("if the email fails, the visitor is told", async () => assert.equal((await post(good, { broken: true })).status, 502));
+test("www keeps the page and the query, and cannot be sent to another site", () => {
+  const to = (u: string) => www.fetch(new Request(u)).headers.get("location");
+  assert.equal(to("https://www.benmaltimouaad.com/work/plate?a=1"), "https://benmaltimouaad.com/work/plate?a=1");
+  assert.equal(new URL(to("https://www.benmaltimouaad.com//evil.test/x")!).host, "benmaltimouaad.com");
+});

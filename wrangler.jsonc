@@ -10,7 +10,6 @@
   "ratelimits": [{ "name": "LIMIT", "namespace_id": "1001", "simple": { "limit": 4, "period": 60 } }],
   "workers_dev": false,
   "routes": [
-    { "pattern": "benmaltimouaad.com", "custom_domain": true },
-    { "pattern": "www.benmaltimouaad.com", "custom_domain": true }
+    { "pattern": "benmaltimouaad.com", "custom_domain": true } // www is in wrangler.www.jsonc
   ]
 }
